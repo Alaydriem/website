@@ -11,6 +11,16 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.alaydriem.com/projects/bedrock-voice-chat/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.alaydriem.com/projects/amml/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
     <loc>https://www.alaydriem.com/playlists/the-best-survival-builds/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
