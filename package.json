@@ -17,7 +17,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "fetch:youtube": "node scripts/fetch-youtube.mjs",
-    "fetch:schedule": "node scripts/fetch-schedule.mjs"
+    "fetch:schedule": "node scripts/fetch-schedule.mjs",
+    "fetch:registry": "node scripts/fetch-registry.mjs"
   },
   "dependencies": {
     "astro": "^7.3.8"

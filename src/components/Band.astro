@@ -1,20 +1,31 @@
 ---
-import site from '../lib/site.json';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.weight - b.data.weight);
 ---
 
-<section class="band" aria-labelledby="band-title">
-  <div class="wrap band__inner">
-    <div class="band__copy">
-      <p class="label band__eyebrow">What I'm Working on:</p>
-      <h2 class="band__title" id="band-title">Bedrock Voice Chat</h2>
-      <p class="band__text">
-        Proximity voice chat for Minecraft Bedrock. Hear the players next to you,
-        and lose them as they walk away. Free, source available, and running on
-        Windows, macOS, Linux and Android.
-      </p>
-    </div>
-    <a class="btn band__cta" href={site.links.bvc} rel="noopener">
-      Get Bedrock Voice Chat
-    </a>
-  </div>
+<section class="band" id="projects" aria-label="Projects">
+  {projects.map((project) => {
+    const { title, icon, iconScale, bandLabel, bandText, cta, bandCtaLabel, accent } = project.data;
+    const headingId = `band-${project.id}`;
+    return (
+      <div class={`band__half band__half--${project.id}`} style={`--accent: var(--${accent})`}
+           role="group" aria-labelledby={headingId}>
+        <span class="band__icon">
+          <img src={icon} alt="" width="76" height="76"
+               style={iconScale !== 1 ? `transform: scale(${iconScale})` : undefined} />
+        </span>
+        <div class="band__body">
+          <p class="label band__eyebrow">{bandLabel}</p>
+          <h2 class="band__title" id={headingId}>{title}</h2>
+          <p class="band__text">{bandText}</p>
+          <div class="band__actions">
+            <a class="btn band__cta" href={cta.href} rel="noopener">{bandCtaLabel ?? cta.label}</a>
+            <a class="btn band__more" href={`/projects/${project.id}/`}
+               aria-label={`Learn more about ${title}`}>Learn more</a>
+          </div>
+        </div>
+      </div>
+    );
+  })}
 </section>

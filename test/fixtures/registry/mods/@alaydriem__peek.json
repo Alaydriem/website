@@ -1,0 +1,51 @@
+{
+  "schema": 2,
+  "id": "@alaydriem/peek",
+  "namespace": "alaydriem",
+  "name": "peek",
+  "repo": "alaydriem/amml-peek",
+  "core": false,
+  "default": true,
+  "listing": {
+    "title": "Peek",
+    "summary": "See inside a shulker box by hovering over it.",
+    "source": "https://github.com/alaydriem/amml-peek",
+    "homepage": "https://github.com/alaydriem/amml-peek#readme",
+    "tags": [
+      "shulker",
+      "inventory",
+      "preview",
+      "client",
+      "utility"
+    ],
+    "icon": "icons/@alaydriem/peek.png"
+  },
+  "versions": [
+    {
+      "version": "26.63.4",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-peek/releases/download/26.63.4/peek-26.63.4-windows-x64.zip",
+      "sha256": "d4246b7ad965a7cd84541888dcd6cbe619ac524a4d496a7a9bb6b451bbfd6866",
+      "size": 226445,
+      "published": "2026-11-10T20:34:59Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.62.0",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-peek/releases/download/26.62.0/peek-26.62.0-windows-x64.zip",
+      "sha256": "ee203ac501204f7ccb1c0cee2b4746897ec550d51871778b821d7e1e6a7a20b8",
+      "size": 226063,
+      "published": "2026-11-05T23:36:27Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.60.6",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-peek/releases/download/26.60.6/peek-26.60.6-windows-x64.zip",
+      "sha256": "4b64fe9fe794875dcaaecba48c23d7267e052f468b2655fd8cb89596cb3b1982",
+      "size": 225986,
+      "published": "2026-11-04T23:58:07Z"
+    }
+  ]
+}

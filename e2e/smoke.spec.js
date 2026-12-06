@@ -241,25 +241,42 @@ test.describe('the hero', () => {
     await expect(page.locator('.hero__rail')).toHaveCount(0);
   });
 
-  test('shows the product band, and it is the only violet on the page', async ({ page }) => {
+  test('shows the projects band, and violet is only on its Bedrock Voice Chat half', async ({ page }) => {
     await page.goto('/');
 
-    const band = page.locator('.band');
+    const band = page.locator('.band#projects');
     await expect(band).toBeVisible();
-    await expect(band.locator('a')).toHaveAttribute('href', /bedrockvoicechat\.com/);
+    await expect(band.locator('.band__half')).toHaveCount(2);
+
+    const bvc = band.locator('.band__half--bedrock-voice-chat');
+    const amml = band.locator('.band__half--amml');
+    await expect(bvc.locator('a.band__cta')).toHaveAttribute('href', /bedrockvoicechat\.com/);
+    await expect(amml.locator('a.band__cta'))
+      .toHaveAttribute('href', 'https://github.com/alaydriem/amml/releases/latest');
+    await expect(bvc.locator('a.band__more')).toHaveAttribute('href', '/projects/bedrock-voice-chat/');
+    await expect(amml.locator('a.band__more')).toHaveAttribute('href', '/projects/amml/');
 
     // rgb(130, 57, 216) is --sp-violet, which is also --brand. The rule is that
     // violet marks Bedrock Voice Chat and nothing else, so every element
-    // painted with it must be the band or a link to the product. A decorative
-    // use anywhere else dilutes the one signal the band depends on.
+    // painted with it must be the band's BVC half or a link to the product. A
+    // decorative use anywhere else dilutes the one signal the band depends on.
     const stray = await page.evaluate(() =>
       [...document.querySelectorAll('*')]
         .filter((el) => getComputedStyle(el).backgroundColor === 'rgb(130, 57, 216)')
-        .filter((el) => !el.classList.contains('band')
+        .filter((el) => !el.classList.contains('band__half--bedrock-voice-chat')
           && !(el.getAttribute('href') || '').includes('bedrockvoicechat.com'))
         .map((el) => el.className.toString() || el.tagName));
 
     expect(stray).toEqual([]);
+  });
+
+  test('the nav links to the projects, on narrow screens too', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+
+    const link = page.locator('.nav a[href="/#projects"]');
+    await expect(link).toHaveText('Projects');
+    await expect(link).toBeVisible();
   });
 });
 
@@ -341,6 +358,107 @@ test.describe('the playlists page', () => {
     await page.goto('/');
     await page.locator('[data-panel=watch] a[href="/playlists/"]').first().click();
     await expect(page.locator('h1')).toHaveText('Playlists');
+  });
+});
+
+/** A 1x1 transparent PNG, so the AMML mod icons never need the network. */
+const PIXEL = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+  'base64');
+
+export async function stubRegistryIcons(page) {
+  await page.route('https://alaydriem.github.io/**', (route) =>
+    route.fulfill({ status: 200, contentType: 'image/png', body: PIXEL }));
+}
+
+test.describe('the project pages', () => {
+  test.beforeEach(async ({ page }) => {
+    await stubRegistryIcons(page);
+  });
+
+  test('the Bedrock Voice Chat page links to the product, the guide and the Discord server', async ({ page }) => {
+    await page.goto('/projects/bedrock-voice-chat/');
+
+    await expect(page.locator('h1')).toHaveText('Bedrock Voice Chat');
+    await expect(page.locator('.plist__crumb a')).toHaveAttribute('href', '/#projects');
+    await expect(page.locator('.proj-facts a.btn')).toHaveAttribute('href', /bedrockvoicechat\.com/);
+    // Scoped to the facts panel: the install video can also be a card in the
+    // Videos grid below.
+    const links = page.locator('.proj-facts__links');
+    await expect(links.locator('a[href="https://discord.gg/CdtchD5zxr"]')).toHaveCount(1);
+    await expect(links.locator('a[href*="GG5qEaBgEOk"]')).toHaveCount(1);
+    expect(await page.locator('.proj-features li').count()).toBe(4);
+  });
+
+  test('the AMML page lists every mod from the registry, in order', async ({ page }) => {
+    const { amml, mods } = JSON.parse(readFileSync('data/amml-registry.json', 'utf8'));
+    await page.goto('/projects/amml/');
+
+    await expect(page.locator('.proj-version')).toHaveText(`v${amml.version}`);
+    const cards = page.locator('.modcard');
+    await expect(cards).toHaveCount(mods.length);
+    await expect(cards.first()).toContainText('Always installed');
+
+    const headless = cards.filter({ hasText: 'Headless Input' });
+    await expect(headless).toContainText('Optional');
+    await expect(headless).toHaveAttribute('href', /^https:\/\/github\.com\/alaydriem\//);
+    await expect(cards.last()).toContainText('Optional');
+  });
+
+  test('the AMML page has its links, and no player or modder cards yet', async ({ page }) => {
+    await page.goto('/projects/amml/');
+
+    await expect(page.locator('.proj-head a.btn--accent'))
+      .toHaveAttribute('href', 'https://github.com/alaydriem/amml/releases/latest');
+    await expect(page.locator('a[href="https://discord.gg/G24cYEfWXv"]'))
+      .toHaveText('Get AMML notifications on Discord');
+    await expect(page.locator('.path')).toHaveCount(0);
+    await expect(page.locator('.proj-head__meta')).toHaveText(/^For Minecraft Bedrock · Windows x64 · \d+ mods$/);
+  });
+
+  // The page can be hours behind the registry, so it never names a game
+  // version: it would be wrong for part of every day a release lands.
+  test('the AMML page names no game version', async ({ page }) => {
+    await page.goto('/projects/amml/');
+    const text = await page.locator('body').innerText();
+
+    expect(text).not.toMatch(/1\.26\.\d/);
+  });
+
+  test('the AMML page uses no violet', async ({ page }) => {
+    await page.goto('/projects/amml/');
+
+    const violet = await page.evaluate(() =>
+      [...document.querySelectorAll('*')]
+        .filter((el) => {
+          const style = getComputedStyle(el);
+          return [style.backgroundColor, style.borderTopColor, style.color]
+            .includes('rgb(130, 57, 216)');
+        })
+        .map((el) => el.className.toString() || el.tagName));
+
+    expect(violet).toEqual([]);
+  });
+
+  test('both pages are in the sitemap', async ({ request }) => {
+    const xml = await (await request.get('/sitemap.xml')).text();
+
+    expect(xml).toContain('<loc>https://www.alaydriem.com/projects/bedrock-voice-chat/</loc>');
+    expect(xml).toContain('<loc>https://www.alaydriem.com/projects/amml/</loc>');
+  });
+
+  test.describe('on narrow screens', () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    for (const path of ['/projects/bedrock-voice-chat/', '/projects/amml/']) {
+      test(`${path} does not scroll sideways`, async ({ page }) => {
+        await page.goto(path);
+
+        const overflows = await page.evaluate(
+          () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+        expect(overflows).toBe(false);
+      });
+    }
   });
 });
 

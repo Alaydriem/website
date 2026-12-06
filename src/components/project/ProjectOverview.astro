@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectHead from './ProjectHead.astro';
+import ProjectVideos from './ProjectVideos.astro';
+import type { projectVideos } from '../../lib/projects.js';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  videos: ReturnType<typeof projectVideos>;
+}
+
+const { project, videos } = Astro.props;
+const { title, cta, facts, features, links } = project.data;
+---
+
+<ProjectHead project={project} />
+
+<main class="section" id="main">
+  <div class="wrap proj-hub">
+    <div class="proj-hub__main">
+      <div class="proj-prose">
+        <slot />
+      </div>
+
+      {features.length > 0 && (
+        <ul class="proj-features">
+          {features.map((feature) => (
+            <li><b>{feature.title}</b><span>{feature.text}</span></li>
+          ))}
+        </ul>
+      )}
+
+      <ProjectVideos title={title} result={videos} />
+    </div>
+
+    <aside class="proj-facts" aria-label={`About ${title}`}>
+      <a class="btn btn--accent" href={cta.href} rel="noopener">{cta.label}</a>
+      {facts.length > 0 && (
+        <dl>
+          {facts.map((fact) => (
+            <>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </>
+          ))}
+        </dl>
+      )}
+      {links.length > 0 && (
+        <ul class="proj-facts__links">
+          {links.map((item) => (
+            <li><a href={item.href} rel="noopener">{item.label}</a></li>
+          ))}
+        </ul>
+      )}
+    </aside>
+  </div>
+</main>

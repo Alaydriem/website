@@ -1,0 +1,37 @@
+---
+import Nav from '../Nav.astro';
+
+interface Props {
+  project: {
+    data: {
+      title: string;
+      kicker: string;
+      lead?: string;
+      icon: string;
+      iconScale: number;
+    };
+  };
+}
+
+const { project } = Astro.props;
+const { title, kicker, lead, icon, iconScale } = project.data;
+---
+
+{/* The playlist pages' header ground, plus a glow and an edge in the
+    project's accent, which the page sets as --accent on its root. */}
+<div class="page-head proj-head">
+  <Nav />
+  <div class="wrap proj-head__inner">
+    <span class="proj-icon">
+      <img src={icon} alt="" width="120" height="120"
+           style={iconScale !== 1 ? `transform: scale(${iconScale})` : undefined} />
+    </span>
+    <div class="proj-head__copy">
+      <p class="plist__crumb"><a href="/#projects">Projects</a></p>
+      <p class="label proj-head__kicker">{kicker}</p>
+      <h1 class="proj-head__title">{title}<slot name="badge" /></h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</div>

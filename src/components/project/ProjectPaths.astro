@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectHead from './ProjectHead.astro';
+import ProjectVideos from './ProjectVideos.astro';
+import type { projectVideos } from '../../lib/projects.js';
+import { assertRegistryData, badgeFor } from '../../lib/amml.js';
+import registryFile from '../../../data/amml-registry.json';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  videos: ReturnType<typeof projectVideos>;
+}
+
+const { project, videos } = Astro.props;
+const { title, cta, repo, links } = project.data;
+
+// Checked here, at build time, so a malformed file fails the build.
+const registry = assertRegistryData(registryFile);
+const { mods } = registry;
+const REGISTRY_URL = 'https://alaydriem.github.io/amml-registry/registry.json';
+---
+
+<ProjectHead project={project}>
+  <span slot="badge" class="proj-version">{`v${registry.amml.version}`}</span>
+  <div class="proj-head__prose">
+    <slot />
+  </div>
+  <div class="hero__actions">
+    <a class="btn btn--accent" href={cta.href} rel="noopener">{cta.label}</a>
+    {repo && <a class="btn btn--ghost" href={repo} rel="noopener">Source on GitHub</a>}
+    {links.map((item) => (
+      <a class="btn btn--ghost" href={item.href} rel="noopener">{item.label}</a>
+    ))}
+  </div>
+  {/* No game version: AMML follows Minecraft Bedrock, and this page can be up
+      to three hours behind the registry. */}
+  <p class="proj-head__meta">{`For Minecraft Bedrock · Windows x64 · ${mods.length} ${mods.length === 1 ? 'mod' : 'mods'}`}</p>
+</ProjectHead>
+
+<main class="section" id="main">
+  <div class="wrap">
+    <!--
+      Hidden until the two buttons have somewhere to go.
+
+      <div class="paths">
+        <div class="path" style="--accent: var(--aud-player)">
+          <p class="label path__who">For players</p>
+          <h2 class="path__title">Play with mods</h2>
+          <p class="path__text">Download the launcher, follow the guided setup, and pick the mods you want. It sets up a separate Minecraft install, so your normal game is not changed.</p>
+          <a class="btn btn--ghost" href="#">Get started</a>
+        </div>
+        <div class="path" style="--accent: var(--aud-operator)">
+          <p class="label path__who">For modders</p>
+          <h2 class="path__title">Build a mod</h2>
+          <p class="path__text">Write mods in Rust with the SDK, the shared UI toolkit and translation support. Start from the template mod, then publish it to the registry with a GitHub release.</p>
+          <a class="btn btn--ghost" href="#">Read the docs</a>
+        </div>
+      </div>
+    -->
+
+    <section class="proj-mods">
+      <div class="plist__head">
+        <h2 class="plist__title">Mods</h2>
+      </div>
+      <p class="plist__desc">
+        The launcher installs these mods from the official registry. You can
+        turn off any mod except the ones marked Always installed.
+      </p>
+
+      {mods.length > 0 ? (
+        <ul class="modgrid">
+          {mods.map((mod) => (
+            <li>
+              <a class="modcard" href={mod.href} rel="noopener">
+                {mod.icon
+                  ? <img class="modcard__icon" src={mod.icon} alt="" width="56" height="56" loading="lazy" decoding="async" />
+                  : <span class="modcard__icon" aria-hidden="true"></span>}
+                <span class="modcard__body">
+                  <span class="modcard__title">{mod.title}</span>
+                  <span class="modcard__sum">{mod.summary}</span>
+                  <span class="modcard__meta">
+                    <span class:list={['mbadge', { 'mbadge--core': mod.core, 'mbadge--opt': !mod.core && !mod.default }]}>
+                      {badgeFor(mod)}
+                    </span>
+                    {mod.version && <span>{`v${mod.version}`}</span>}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="proj-empty">No mods are listed right now.</p>
+      )}
+
+      <p class="proj-source">
+        Listed from the <a href={REGISTRY_URL} rel="noopener">official AMML registry</a>.
+      </p>
+    </section>
+
+    <ProjectVideos title={title} result={videos} />
+  </div>
+</main>

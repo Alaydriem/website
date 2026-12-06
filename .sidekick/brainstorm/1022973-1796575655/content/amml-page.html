@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMML project page v2</title>
+<link rel="stylesheet" href="/files/site.css">
+<style>
+  .mk-intro { padding: 28px var(--pad-page); background: #000; color: #ddd; font: 15px/1.6 var(--font-sans); }
+  .mk-intro h1 { font-size: 22px; color: #fff; margin-bottom: 6px; }
+  .mk-intro li { margin-left: 18px; }
+
+  .appicon { flex: none; display: grid; place-items: center; width: 120px; height: 120px;
+    border-radius: 28px; background: var(--void); border: 1px solid var(--line-2); overflow: hidden; }
+  .appicon img { width: 100%; height: 100%; object-fit: contain; }
+
+  .proj-head { position: relative; border-bottom: 1px solid var(--line); background: var(--void-2); overflow: hidden;
+    background-image: radial-gradient(circle at 80% 30%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%); }
+  .proj-head::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); }
+  .proj-head__inner { display: flex; gap: 32px; align-items: center; padding-block: clamp(32px, 5vw, 64px); flex-wrap: wrap; }
+  .proj-head__title { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tracking-display); }
+  .proj-kicker { color: var(--accent-readable); }
+  .proj-head .lead { margin-top: 12px; max-width: 60ch; color: var(--dim); }
+  .pver { display: inline-flex; align-items: center; gap: 8px; margin-left: 12px; padding: 3px 10px; border-radius: var(--r-pill);
+    border: 1px solid var(--line-2); font-size: var(--fs-micro); color: var(--ok); vertical-align: middle; letter-spacing: .06em; font-weight: 700; }
+  .pver::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .proj-head__meta { margin-top: 14px; color: var(--faint); font-size: var(--fs-small); }
+  .btn--accent { background: var(--accent); color: var(--void); }
+
+  .paths { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .path { display: flex; flex-direction: column; padding: 24px; border-radius: var(--r-lg); background: var(--panel);
+    border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .path__who { color: var(--accent-readable); }
+  .path__title { font-size: var(--fs-h4); font-weight: 600; margin-top: 8px; }
+  .path__text { color: var(--dim); font-size: var(--fs-small); margin-top: 8px; flex: 1; max-width: 60ch; }
+  .path .btn { margin-top: 18px; align-self: flex-start; }
+
+  .sec-sub { color: var(--dim); font-size: var(--fs-small); margin-top: -8px; margin-bottom: 22px; max-width: var(--maxw-prose); }
+  .modgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .modcard { display: flex; gap: 16px; align-items: flex-start; padding: 18px; border-radius: var(--r-lg);
+    background: var(--panel); border: 1px solid var(--line); transition: border-color .18s var(--ease), transform .18s var(--ease); }
+  .modcard:hover { border-color: var(--sp-teal); transform: translateY(-2px); }
+  .modcard__icon { flex: none; width: 56px; height: 56px; border-radius: 12px; background: var(--void); image-rendering: pixelated; }
+  .modcard__body { display: block; min-width: 0; }
+  .modcard__title { display: block; font-weight: 600; }
+  .modcard__sum { display: block; color: var(--dim); font-size: var(--fs-small); margin-top: 4px; line-height: 1.5; }
+  .modcard__meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; color: var(--faint); font-size: var(--fs-micro); }
+  .mbadge { padding: 2px 9px; border-radius: var(--r-pill); border: 1px solid var(--line-2); color: var(--faint); }
+  .mbadge--core { border-color: var(--sp-teal); color: color-mix(in srgb, var(--sp-teal) 46%, var(--tx)); }
+  .mbadge--opt { border-style: dashed; }
+  .source { margin-top: 16px; color: var(--faint); font-size: var(--fs-micro); }
+  .source a { color: color-mix(in srgb, var(--sp-teal) 46%, var(--tx)); }
+  @media (max-width: 900px) { .paths { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="mk-intro">
+  <h1>AMML page, version 2</h1>
+  <ul>
+    <li>The "Watch it being built" card is gone. Two cards are left: play and build a mod.</li>
+    <li>The mods section is built from the <b>amml-registry</b> (<code>alaydriem.github.io/amml-registry</code>): the real titles, summaries, icons, versions and "core / default" flags, in the registry's order.</li>
+    <li>The "In development" badge is now the latest AMML version and the supported game version, also from the registry.</li>
+  </ul>
+</div>
+
+<div style="--accent: var(--sp-teal)">
+  <div class="proj-head">
+    <nav class="nav" aria-label="Primary"><div class="wrap nav__inner">
+      <a class="nav__mark" href="#"><span class="nav__dot" aria-hidden="true"></span>Alaydriem</a>
+      <div class="nav__links"><a href="#">Playlists</a><a href="#">YouTube</a><a href="#">Twitch</a><a href="#">GitHub</a><a href="#">Projects</a></div>
+    </div></nav>
+    <div class="wrap proj-head__inner">
+      <span class="appicon"><img src="/files/amml.png" alt=""></span>
+      <div>
+        <p class="plist__crumb"><a href="#">Projects</a></p>
+        <p class="label proj-kicker">Mod loader · Minecraft Bedrock for Windows</p>
+        <h1 class="proj-head__title">AMML <span class="pver">v26.63.6</span></h1>
+        <p class="lead">Alaydriem's Modded Minecraft Loader. A launcher that installs Minecraft Bedrock with the mods you choose, and a Rust SDK to write your own.</p>
+        <div class="hero__actions"><a class="btn btn--accent" href="#">Download the launcher</a><a class="btn btn--ghost" href="#">Source on GitHub</a></div>
+        <p class="proj-head__meta">For Minecraft Bedrock 1.26.63 · Windows x64 · 14 mods</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="section"><div class="wrap">
+    <div class="paths">
+      <div class="path" style="--accent: var(--aud-player)">
+        <p class="label path__who">For players</p>
+        <h3 class="path__title">Play with mods</h3>
+        <p class="path__text">Download the launcher, follow the guided setup, and pick the mods you want. It sets up a separate Minecraft install, so your normal game is not changed.</p>
+        <a class="btn btn--ghost" href="#">Get started</a>
+      </div>
+      <div class="path" style="--accent: var(--aud-operator)">
+        <p class="label path__who">For modders</p>
+        <h3 class="path__title">Build a mod</h3>
+        <p class="path__text">Write mods in Rust with the SDK, the shared UI toolkit and translation support. Start from the template mod, then publish it to the registry with a GitHub release.</p>
+        <a class="btn btn--ghost" href="#">Read the docs</a>
+      </div>
+    </div>
+
+    <section style="margin-top: var(--gap-section)">
+      <div class="plist__head"><h2 class="plist__title">Mods</h2></div>
+      <p class="sec-sub">The launcher installs these mods from the official registry. You can turn any of them off, except the Mod Manager.</p>
+      <div class="modgrid">
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-modmanager.png" alt=""><span class="modcard__body"><span class="modcard__title">Alaydriem's Mod Manager</span><span class="modcard__sum">One panel for every AMML mod: keybinds, settings, key clashes, and turning mods on or off.</span><span class="modcard__meta"><span class="mbadge mbadge--core">Always installed</span><span>v26.63.6</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-durability-ping.png" alt=""><span class="modcard__body"><span class="modcard__title">Durability Ping</span><span class="modcard__sum">A tone when your tool is low, and an optional guard before it breaks.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-dynamic-lighting.png" alt=""><span class="modcard__body"><span class="modcard__title">Dynamic Lighting</span><span class="modcard__sum">A held torch or lantern lights up the world around you.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-freecam.png" alt=""><span class="modcard__body"><span class="modcard__title">Freecam</span><span class="modcard__sum">Free camera with keyframed camera paths for recording smooth shots.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-heads.png" alt=""><span class="modcard__body"><span class="modcard__title">Heads</span><span class="modcard__sum">Player skin faces on the locator bar and in chat.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-hotbar-manager.png" alt=""><span class="modcard__body"><span class="modcard__title">Hotbar Manager</span><span class="modcard__sum">Rotate the hotbar rows and sort containers.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-levels.png" alt=""><span class="modcard__body"><span class="modcard__title">Levels</span><span class="modcard__sum">Light levels, chunk borders, and spawn sphere markers.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-minimap.png" alt=""><span class="modcard__body"><span class="modcard__title">Mini Map</span><span class="modcard__sum">Minimap and full-screen world map with waypoints, cave mode, and PNG export.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-peek.png" alt=""><span class="modcard__body"><span class="modcard__title">Peek</span><span class="modcard__sum">See inside a shulker box by hovering over it.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-quirks.png" alt=""><span class="modcard__body"><span class="modcard__title">Quirks</span><span class="modcard__sum">Small fixes for things in Minecraft that annoy players.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-stratum.png" alt=""><span class="modcard__body"><span class="modcard__title">Stratum</span><span class="modcard__sum">Import .mcstructure files and build over ghost blocks layer by layer.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.6</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-toggles.png" alt=""><span class="modcard__body"><span class="modcard__title">Toggles</span><span class="modcard__sum">Toggle sneak and auto-walk without holding a key.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-zoom.png" alt=""><span class="modcard__body"><span class="modcard__title">Zoom</span><span class="modcard__sum">Hold a key to zoom, with smooth easing and matching mouse sensitivity.</span><span class="modcard__meta"><span class="mbadge">Installed by default</span><span>v26.63.4</span></span></span></a>
+<a class="modcard" href="#"><img class="modcard__icon" src="/files/mod-headless-input.png" alt=""><span class="modcard__body"><span class="modcard__title">Headless Input</span><span class="modcard__sum">Drives the local player with injected input, from live MCP calls or a control file.</span><span class="modcard__meta"><span class="mbadge mbadge--opt">Optional</span><span>v26.63.6</span></span></span></a>
+      </div>
+      <p class="source">Listed from the <a href="#">official AMML registry</a>. Updated each time the site builds.</p>
+    </section>
+
+    <section style="margin-top: var(--gap-section)">
+      <div class="plist__head"><h2 class="plist__title">Videos</h2></div>
+      <div style="padding:28px;border:1px dashed var(--line-2);border-radius:var(--r-lg);color:var(--faint);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+        <span>No AMML videos yet. When a playlist named "AMML" exists, its videos show here.</span><a class="btn btn--ghost" href="#">Follow on YouTube</a></div>
+    </section>
+  </div></main>
+</div>
+</body>
+</html>

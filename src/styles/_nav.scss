@@ -44,23 +44,16 @@
   color: var(--tx);
 }
 
-/* The product link is the one nav item that is an action rather than a
-   destination, so it carries the brand rather than sitting in the row. */
-.nav__cta {
-  padding: 8px 14px;
-  border-radius: var(--r-pill);
-  background: var(--brand);
+/* A plain link, not a violet pill: there are two projects now, and violet
+   belongs to only one of them. It is the one link kept on narrow screens,
+   because the projects are what the site exists to drive. */
+.nav__projects {
   color: var(--tx);
   font-weight: 600;
 }
 
-.nav__cta:hover {
-  background: var(--brand-lift);
-  color: var(--void);
-}
-
 @media (max-width: 620px) {
-  .nav__links a:not(.nav__cta) {
+  .nav__links a:not(.nav__projects) {
     display: none;
   }
 }

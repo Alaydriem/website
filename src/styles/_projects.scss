@@ -1,0 +1,349 @@
+/* Project pages: /projects/<slug>/.
+ *
+ * Each page sets --accent on .proj to its project's token, so the glow, the
+ * edge and the main button follow the project. Violet appears here only on the
+ * Bedrock Voice Chat page, because its accent is the product's violet. */
+
+/* Declared again here, not only on :root. A custom property's var() is
+   resolved where it is declared, so the :root value is fixed to the brand
+   colour and would ignore the --accent set below it. */
+.proj {
+  --accent-readable: color-mix(in srgb, var(--accent) 46%, var(--tx));
+}
+
+/* ---- header ---------------------------------------------------------- */
+
+.proj-head {
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(circle at 80% 30%,
+    color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%);
+}
+
+.proj-head::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--accent);
+}
+
+.proj-head__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 32px;
+  padding-block: clamp(32px, 5vw, 64px);
+}
+
+.proj-head__copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.proj-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 28px;
+  background: var(--void);
+  border: 1px solid var(--line-2);
+  overflow: hidden;
+}
+
+.proj-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.proj-head__kicker {
+  color: var(--accent-readable);
+}
+
+.proj-head__title {
+  margin-top: 8px;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.proj-head .lead {
+  margin-top: 12px;
+}
+
+/* The main action takes the project's colour. Ink on violet clears AA; teal
+   is too light for ink, so a project on a light accent sets --accent-ink. */
+.btn--accent {
+  background: var(--accent);
+  color: var(--accent-ink, var(--tx));
+}
+
+.btn--accent:hover {
+  background: color-mix(in srgb, var(--accent) 82%, var(--tx));
+}
+
+.proj--amml {
+  --accent-ink: var(--void);
+}
+
+/* Semantic green, not an accent: it says "this is the current release". */
+.proj-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 14px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-2);
+  color: var(--ok);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+.proj-version::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.proj-head__prose p {
+  margin-top: 12px;
+  max-width: var(--maxw-prose);
+  color: var(--dim);
+}
+
+.proj-head .hero__actions {
+  margin-top: 24px;
+}
+
+.proj-head__meta {
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: var(--fs-small);
+}
+
+/* ---- sections ---------------------------------------------------------- */
+
+.proj-section {
+  margin-top: var(--gap-section);
+}
+
+.proj-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r-lg);
+  color: var(--faint);
+}
+
+/* ---- paths layout: the mods grid -------------------------------------- */
+
+.modgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+  list-style: none;
+}
+
+.modcard {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  height: 100%;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  transition: border-color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.modcard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.modcard__icon {
+  flex: none;
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--void);
+  image-rendering: pixelated;
+}
+
+.modcard__body {
+  display: block;
+  min-width: 0;
+}
+
+.modcard__title {
+  display: block;
+  font-weight: 600;
+}
+
+.modcard__sum {
+  display: block;
+  margin-top: 4px;
+  color: var(--dim);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
+.modcard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: var(--faint);
+  font-size: var(--fs-micro);
+}
+
+.mbadge {
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-2);
+}
+
+.mbadge--core {
+  border-color: var(--accent);
+  color: var(--accent-readable);
+}
+
+.mbadge--opt {
+  border-style: dashed;
+}
+
+.proj-source {
+  margin-top: 16px;
+  color: var(--faint);
+  font-size: var(--fs-micro);
+}
+
+/* Underlined, not only coloured: a link inside a sentence must not rely on
+   colour alone to stand out from it (WCAG 1.4.1). */
+.proj-source a {
+  color: var(--accent-readable);
+  text-decoration: underline;
+}
+
+/* ---- overview layout: prose and videos, facts panel beside them -------- */
+
+.proj-hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.proj-prose p {
+  max-width: var(--maxw-prose);
+  color: var(--dim);
+}
+
+.proj-prose p + p {
+  margin-top: 14px;
+}
+
+.proj-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 26px;
+  list-style: none;
+}
+
+.proj-features li {
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--void-2);
+  border: 1px solid var(--line);
+}
+
+.proj-features b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.proj-features span {
+  color: var(--dim);
+  font-size: var(--fs-small);
+}
+
+.proj-facts {
+  padding: 22px;
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.proj-facts .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.proj-facts dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 16px;
+  margin-top: 20px;
+  font-size: var(--fs-small);
+}
+
+.proj-facts dt {
+  color: var(--faint);
+}
+
+.proj-facts__links {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: var(--fs-small);
+  font-weight: 600;
+}
+
+.proj-facts__links a {
+  color: var(--accent-readable);
+}
+
+.proj-facts__links a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 560px) {
+  .proj-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .proj-hub {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .proj-facts {
+    position: sticky;
+    top: 24px;
+  }
+
+  /* The main column is narrower than the page beside the facts panel, so
+     four cards across would be too small to read. */
+  .proj-hub .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

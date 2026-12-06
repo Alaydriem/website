@@ -1,0 +1,148 @@
+{
+  "amml": {
+    "version": "26.65.3",
+    "apiVersion": 3
+  },
+  "mods": [
+    {
+      "id": "@amml/modmanager",
+      "title": "Alaydriem's Mod Manager",
+      "summary": "One panel for every AMML mod: keybinds, settings, key clashes, and turning mods on or off.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@amml/modmanager.png",
+      "href": "https://github.com/alaydriem/amml-modmanager#readme",
+      "core": true,
+      "default": true,
+      "version": "26.65.2"
+    },
+    {
+      "id": "@alaydriem/durability-ping",
+      "title": "Durability Ping",
+      "summary": "A tone when your tool is low, and an optional guard before it breaks.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/durability-ping.png",
+      "href": "https://github.com/alaydriem/amml-durability-ping#readme",
+      "core": false,
+      "default": true,
+      "version": "26.63.8"
+    },
+    {
+      "id": "@alaydriem/dynamic-lighting",
+      "title": "Dynamic Lighting",
+      "summary": "A held torch or lantern lights up the world around you.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/dynamic-lighting.png",
+      "href": "https://github.com/alaydriem/amml-dynamic-lighting#readme",
+      "core": false,
+      "default": true,
+      "version": "26.63.8"
+    },
+    {
+      "id": "@alaydriem/freecam",
+      "title": "Freecam",
+      "summary": "Free camera with keyframed camera paths for recording smooth shots.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/freecam.png",
+      "href": "https://github.com/alaydriem/amml-freecam#readme",
+      "core": false,
+      "default": true,
+      "version": "26.63.8"
+    },
+    {
+      "id": "@alaydriem/heads",
+      "title": "Heads",
+      "summary": "Player skin faces on the locator bar and in chat.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/heads.png",
+      "href": "https://github.com/alaydriem/amml-heads#readme",
+      "core": false,
+      "default": true,
+      "version": "26.63.8"
+    },
+    {
+      "id": "@alaydriem/hotbar-manager",
+      "title": "Hotbar Manager",
+      "summary": "Rotate the hotbar rows and sort containers.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/hotbar-manager.png",
+      "href": "https://github.com/alaydriem/amml-hotbar-manager#readme",
+      "core": false,
+      "default": true,
+      "version": "26.63.8"
+    },
+    {
+      "id": "@alaydriem/levels",
+      "title": "Levels",
+      "summary": "Light levels, chunk borders, and spawn sphere markers.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/levels.png",
+      "href": "https://github.com/alaydriem/amml-levels#readme",
+      "core": false,
+      "default": true,
+      "version": "26.65.0"
+    },
+    {
+      "id": "@alaydriem/minimap",
+      "title": "Mini Map",
+      "summary": "Minimap and full-screen world map with waypoints, cave mode, and PNG export.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/minimap.png",
+      "href": "https://github.com/alaydriem/amml-minimap#readme",
+      "core": false,
+      "default": true,
+      "version": "26.63.8"
+    },
+    {
+      "id": "@alaydriem/peek",
+      "title": "Peek",
+      "summary": "See inside a shulker box by hovering over it.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/peek.png",
+      "href": "https://github.com/alaydriem/amml-peek#readme",
+      "core": false,
+      "default": true,
+      "version": "26.65.2"
+    },
+    {
+      "id": "@alaydriem/quirks",
+      "title": "Quirks",
+      "summary": "Small fixes for things in Minecraft that annoy players.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/quirks.png",
+      "href": "https://github.com/alaydriem/amml-quirks",
+      "core": false,
+      "default": true,
+      "version": "26.63.8"
+    },
+    {
+      "id": "@alaydriem/stratum",
+      "title": "Stratum",
+      "summary": "Import .mcstructure files and build over ghost blocks layer by layer.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/stratum.png",
+      "href": "https://github.com/alaydriem/amml-stratum#readme",
+      "core": false,
+      "default": true,
+      "version": "26.65.3"
+    },
+    {
+      "id": "@alaydriem/toggles",
+      "title": "Toggles",
+      "summary": "Toggle sneak and auto-walk without holding a key.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/toggles.png",
+      "href": "https://github.com/alaydriem/amml-toggles#readme",
+      "core": false,
+      "default": true,
+      "version": "26.63.8"
+    },
+    {
+      "id": "@alaydriem/zoom",
+      "title": "Zoom",
+      "summary": "Hold a key to zoom, with smooth easing and matching mouse sensitivity.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/zoom.png",
+      "href": "https://github.com/alaydriem/amml-zoom#readme",
+      "core": false,
+      "default": true,
+      "version": "26.63.8"
+    },
+    {
+      "id": "@alaydriem/headless-input",
+      "title": "Headless Input",
+      "summary": "Drives the local player with injected input, from live MCP calls or a control file.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/headless-input.png",
+      "href": "https://github.com/alaydriem/amml-headless-input",
+      "core": false,
+      "default": false,
+      "version": "26.63.8"
+    }
+  ]
+}

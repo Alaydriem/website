@@ -13,7 +13,7 @@ const rows = buildHomeRows(
   { videos, playlists: arrangePlaylists(playlists, site.playlists) },
   site.home,
 );
-const tools = (await getCollection('tools')).sort((a, b) => a.data.weight - b.data.weight);
+const tools = (await getCollection('projects')).sort((a, b) => a.data.weight - b.data.weight);
 ---
 
 {/* Every panel is rendered at build time. The control only changes which one is
@@ -70,7 +70,7 @@ const tools = (await getCollection('tools')).sort((a, b) => a.data.weight - b.da
         {tools.map((tool) => (
           <li class="tool" style={`--accent: var(--${tool.data.accent})`}>
             <div class="tool__head">
-              <h3 class="tool__name">{tool.data.title}</h3>
+              <h3 class="tool__name"><a href={`/projects/${tool.id}/`}>{tool.data.title}</a></h3>
               <div class="tool__links">
                 {tool.data.href && <a class="tool__link" href={tool.data.href} rel="noopener">Site</a>}
                 {tool.data.repo && <a class="tool__link" href={tool.data.repo} rel="noopener">Source</a>}

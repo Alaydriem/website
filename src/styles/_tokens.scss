@@ -124,6 +124,8 @@
    * One spectrum stop each. Violet is reserved for the product band; no
    * other section may reuse it.                                        */
   --ac-bvc: var(--sp-violet);
+  /* AMML, the mod loader. Teal keeps it clear of the product's violet. */
+  --ac-amml: var(--sp-teal);
   --ac-watch: var(--sp-crimson);
   --ac-builds: var(--sp-amber);
   --ac-tools: var(--sp-mint);

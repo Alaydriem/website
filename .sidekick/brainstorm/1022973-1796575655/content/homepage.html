@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage options · BVC + AMML</title>
+<link rel="stylesheet" href="/files/site.css">
+<style>
+  /* ---- mockup chrome (not part of the design) ---- */
+  .mk-label { position: sticky; top: 0; z-index: 50; background: #000; color: #fff;
+    font: 600 14px/1.4 var(--font-sans); padding: 12px var(--pad-page); border-bottom: 2px solid var(--sp-yellow); }
+  .mk-label b { color: var(--sp-yellow); margin-right: 8px; }
+  .mk-label span { color: #bbb; font-weight: 400; margin-left: 8px; }
+  .mk-frame { position: relative; isolation: isolate; border-bottom: 10px solid #000; }
+  .mk-frame .hero { min-height: 560px; }
+  .mk-intro { padding: 28px var(--pad-page); background: #000; color: #ddd; font: 15px/1.6 var(--font-sans); }
+  .mk-intro h1 { font-size: 22px; color: #fff; margin-bottom: 6px; }
+  .mk-fade { height: 120px; background: linear-gradient(var(--void), #000); }
+
+  /* ---- shared: app-icon tile ---- */
+  .appicon { flex: none; display: grid; place-items: center; width: 76px; height: 76px;
+    border-radius: 18px; background: var(--void); border: 1px solid var(--line-2); overflow: hidden; }
+  .appicon img { width: 100%; height: 100%; object-fit: contain; }
+  .appicon--bvc img { transform: scale(1.55); }
+  .appicon--sm { width: 30px; height: 30px; border-radius: 8px; }
+  .appicon--lg { width: 104px; height: 104px; border-radius: 24px; }
+
+  /* nav variant: two icon links in place of the single BVC pill */
+  .nav__proj { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px;
+    border-radius: var(--r-pill); border: 1px solid var(--line-2); background: rgb(15 10 28 / .6); font-weight: 600; }
+
+  /* ===== A: split band ===== */
+  .split { position: relative; z-index: 2; margin-top: -46px; display: grid; grid-template-columns: 1fr 1fr; }
+  .split__half { display: flex; gap: 22px; align-items: flex-start; padding: clamp(28px, 4vw, 44px) var(--pad-page); }
+  .split__half--bvc { background: var(--sp-violet); border-block: 1px solid var(--brand-lift); justify-content: flex-end; }
+  .split__half--amml { background: var(--void-2); border-block: 1px solid var(--sp-teal);
+    background-image: radial-gradient(circle at 85% 50%, rgb(33 216 216 / .14), transparent 55%); }
+  .split__body { max-width: 46ch; }
+  .split__title { font-size: var(--fs-h3); margin-top: 6px; }
+  .split__text { margin-top: 8px; opacity: .88; }
+  .split__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .split__half--bvc .btn--solid { background: var(--tx); color: var(--brand); }
+  .split__half--amml .btn--solid { background: var(--sp-teal); color: var(--void); }
+  .btn--line { border: 1px solid currentColor; color: var(--tx); background: transparent; }
+
+  /* ===== B: hero tiles ===== */
+  .hero-b .hero__inner { display: grid; grid-template-columns: 1.2fr .9fr; gap: 40px; align-items: end; }
+  .ptiles { display: grid; gap: 14px; align-self: center; }
+  .ptile { display: flex; gap: 18px; align-items: center; padding: 18px; border-radius: var(--r-lg);
+    background: rgb(15 10 28 / .72); backdrop-filter: blur(10px); border: 1px solid var(--line-2);
+    border-left: 4px solid var(--accent); transition: transform .18s var(--ease); }
+  .ptile:hover { transform: translateX(-4px); border-color: var(--accent); }
+  .ptile__kicker { font-size: var(--fs-micro); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent-readable); font-weight: 700; }
+  .ptile__name { font-size: var(--fs-h4); font-weight: 600; margin-top: 2px; }
+  .ptile__text { color: var(--dim); font-size: var(--fs-small); margin-top: 4px; }
+  .ptile__go { margin-left: auto; color: var(--accent-readable); font-size: 22px; }
+  .ptiles__head { font-size: var(--fs-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--faint); }
+
+  /* ===== C: dock strip ===== */
+  .dock { position: relative; z-index: 2; margin-top: -46px; background: var(--void-2); border-block: 1px solid var(--line-2); }
+  .dock::before { content: ""; position: absolute; inset: -1px 0 auto; height: 3px;
+    background: linear-gradient(90deg, var(--sp-violet), var(--sp-blue), var(--sp-teal), var(--sp-green), var(--sp-yellow), var(--sp-orange), var(--sp-red)); }
+  .dock__inner { display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); padding-block: 22px; flex-wrap: wrap; }
+  .dock__label { font-size: var(--fs-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--faint); }
+  .dock__item { display: flex; align-items: center; gap: 14px; padding: 8px 18px 8px 8px; border-radius: 20px; transition: background .18s; }
+  .dock__item:hover { background: var(--panel); }
+  .dock__item .appicon { width: 58px; height: 58px; border-radius: 14px; }
+  .dock__name { font-weight: 600; }
+  .dock__text { color: var(--dim); font-size: var(--fs-small); }
+  .dock__all { margin-left: auto; }
+  @media (max-width: 860px) { .split, .hero-b .hero__inner { grid-template-columns: 1fr; } .split__half--bvc { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+
+<div class="mk-intro">
+  <h1>Homepage: three ways to show Bedrock Voice Chat + AMML</h1>
+  Built with the live site's compiled CSS, hero image and the real icons. Each frame shows the top of the homepage only.
+  AMML's accent is <code>--sp-teal</code> in these mockups, because violet is reserved for BVC (see <code>_tokens.scss</code>). AMML copy is a placeholder.
+</div>
+
+<!-- ================= A ================= -->
+<div class="mk-label"><b>A</b>Split band<span>The violet BVC band becomes two equal halves. Each has an icon, a line, a main button and a "Learn more" link.</span></div>
+<div class="mk-frame">
+  <header class="hero" data-live="false">
+    <div class="hero__bg"><div class="hero__bg-layer hero__bg-layer--first is-active"></div><div class="hero__bg-scrim"></div></div>
+    <nav class="nav" aria-label="Primary"><div class="wrap nav__inner">
+      <a class="nav__mark" href="#"><span class="nav__dot" aria-hidden="true"></span>Alaydriem</a>
+      <div class="nav__links"><a href="#">Playlists</a><a href="#">YouTube</a><a href="#">Twitch</a><a href="#">GitHub</a><a href="#">Projects</a></div>
+    </div></nav>
+    <div class="wrap hero__inner"><div class="hero__copy">
+      <p class="hero__badge">START HERE</p>
+      <h1 class="hero__title">Minecraft<br><span class="hi">but better</span></h1>
+      <p class="lead hero__lead">Farms &amp; Redstone Tutorials, Tools &amp; Utilities, and Amazing Builds for Minecraft Bedrock Edition</p>
+      <p class="hero__stats">279 videos · 7,460 subscribers · 1,010,000 views</p>
+      <div class="hero__actions"><a class="btn btn--primary" href="#">Watch: I Made Proximity Voice Chat for Minecraft Bedr…</a><a class="btn btn--ghost" href="#">Browse everything</a></div>
+    </div></div>
+  </header>
+  <section class="split">
+    <div class="split__half split__half--bvc">
+      <span class="appicon"><img src="/files/bvc.svg" alt="" style="transform:scale(1.55)"></span>
+      <div class="split__body">
+        <p class="label">Proximity voice chat</p>
+        <h2 class="split__title">Bedrock Voice Chat</h2>
+        <p class="split__text">Hear the players next to you, and lose them as they walk away. Free, on Windows, macOS, Linux, Android and iOS.</p>
+        <div class="split__actions"><a class="btn btn--solid" href="#">Get Bedrock Voice Chat</a><a class="btn btn--line" href="#">Learn more</a></div>
+      </div>
+    </div>
+    <div class="split__half split__half--amml">
+      <span class="appicon"><img src="/files/amml.png" alt=""></span>
+      <div class="split__body">
+        <p class="label" style="--accent: var(--sp-teal); color: var(--accent-readable)">Mod loader · Windows</p>
+        <h2 class="split__title">AMML</h2>
+        <p class="split__text">Alaydriem's Modded Minecraft Loader. Install mods for Minecraft Bedrock, or build your own with a Rust SDK.</p>
+        <div class="split__actions"><a class="btn btn--solid" href="#">Get the launcher</a><a class="btn btn--line" href="#">Learn more</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="mk-fade"></div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="mk-label"><b>B</b>Project tiles in the hero<span>Both projects sit in the empty right side of the hero, on the first screen. The violet band goes away.</span></div>
+<div class="mk-frame hero-b">
+  <header class="hero" data-live="false">
+    <div class="hero__bg"><div class="hero__bg-layer hero__bg-layer--first is-active"></div><div class="hero__bg-scrim"></div></div>
+    <nav class="nav" aria-label="Primary"><div class="wrap nav__inner">
+      <a class="nav__mark" href="#"><span class="nav__dot" aria-hidden="true"></span>Alaydriem</a>
+      <div class="nav__links"><a href="#">Playlists</a><a href="#">YouTube</a><a href="#">Twitch</a><a href="#">GitHub</a><a class="nav__cta" href="#">Projects</a></div>
+    </div></nav>
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="hero__badge">START HERE</p>
+        <h1 class="hero__title">Minecraft<br><span class="hi">but better</span></h1>
+        <p class="lead hero__lead">Farms &amp; Redstone Tutorials, Tools &amp; Utilities, and Amazing Builds for Minecraft Bedrock Edition</p>
+        <p class="hero__stats">279 videos · 7,460 subscribers · 1,010,000 views</p>
+        <div class="hero__actions"><a class="btn btn--primary" href="#">Watch: I Made Proximity Voice Chat…</a><a class="btn btn--ghost" href="#">Browse everything</a></div>
+      </div>
+      <div class="ptiles">
+        <p class="ptiles__head">My projects</p>
+        <a class="ptile" href="#" style="--accent: var(--sp-violet)">
+          <span class="appicon"><img src="/files/bvc.svg" alt="" style="transform:scale(1.55)"></span>
+          <span><span class="ptile__kicker">Proximity voice chat</span><span class="ptile__name" style="display:block">Bedrock Voice Chat</span><span class="ptile__text" style="display:block">Hear the players next to you. Free on 5 platforms.</span></span>
+          <span class="ptile__go" aria-hidden="true">→</span>
+        </a>
+        <a class="ptile" href="#" style="--accent: var(--sp-teal)">
+          <span class="appicon"><img src="/files/amml.png" alt=""></span>
+          <span><span class="ptile__kicker">Mod loader</span><span class="ptile__name" style="display:block">AMML</span><span class="ptile__text" style="display:block">Mods for Minecraft Bedrock on Windows.</span></span>
+          <span class="ptile__go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <div class="mk-fade"></div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="mk-label"><b>C</b>Project dock<span>A slim strip under the hero, like an app dock. Takes the least space and has room for more projects later.</span></div>
+<div class="mk-frame">
+  <header class="hero" data-live="false">
+    <div class="hero__bg"><div class="hero__bg-layer hero__bg-layer--first is-active"></div><div class="hero__bg-scrim"></div></div>
+    <nav class="nav" aria-label="Primary"><div class="wrap nav__inner">
+      <a class="nav__mark" href="#"><span class="nav__dot" aria-hidden="true"></span>Alaydriem</a>
+      <div class="nav__links"><a href="#">Playlists</a><a href="#">YouTube</a><a href="#">Twitch</a><a href="#">GitHub</a>
+        <a class="nav__proj" href="#"><span class="appicon appicon--sm"><img src="/files/bvc.svg" alt="" style="transform:scale(1.55)"></span>BVC</a>
+        <a class="nav__proj" href="#"><span class="appicon appicon--sm"><img src="/files/amml.png" alt=""></span>AMML</a></div>
+    </div></nav>
+    <div class="wrap hero__inner"><div class="hero__copy">
+      <p class="hero__badge">START HERE</p>
+      <h1 class="hero__title">Minecraft<br><span class="hi">but better</span></h1>
+      <p class="lead hero__lead">Farms &amp; Redstone Tutorials, Tools &amp; Utilities, and Amazing Builds for Minecraft Bedrock Edition</p>
+      <p class="hero__stats">279 videos · 7,460 subscribers · 1,010,000 views</p>
+      <div class="hero__actions"><a class="btn btn--primary" href="#">Watch: I Made Proximity Voice Chat for Minecraft Bedr…</a><a class="btn btn--ghost" href="#">Browse everything</a></div>
+    </div></div>
+  </header>
+  <section class="dock">
+    <div class="wrap dock__inner">
+      <span class="dock__label">Projects</span>
+      <a class="dock__item" href="#"><span class="appicon"><img src="/files/bvc.svg" alt="" style="transform:scale(1.55)"></span>
+        <span><span class="dock__name" style="display:block">Bedrock Voice Chat</span><span class="dock__text">Proximity voice chat</span></span></a>
+      <a class="dock__item" href="#"><span class="appicon"><img src="/files/amml.png" alt=""></span>
+        <span><span class="dock__name" style="display:block">AMML</span><span class="dock__text">Mod loader for Bedrock</span></span></a>
+      <a class="btn btn--ghost dock__all" href="#">All projects</a>
+    </div>
+  </section>
+  <div class="mk-fade"></div>
+</div>
+
+</body>
+</html>

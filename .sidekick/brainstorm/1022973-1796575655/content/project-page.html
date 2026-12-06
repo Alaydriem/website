@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project page options · BVC + AMML</title>
+<link rel="stylesheet" href="/files/site.css">
+<style>
+  .mk-label { position: sticky; top: 0; z-index: 50; background: #000; color: #fff;
+    font: 600 14px/1.4 var(--font-sans); padding: 12px var(--pad-page); border-bottom: 2px solid var(--sp-yellow); }
+  .mk-label b { color: var(--sp-yellow); margin-right: 8px; }
+  .mk-label span { color: #bbb; font-weight: 400; margin-left: 8px; }
+  .mk-intro { padding: 28px var(--pad-page); background: #000; color: #ddd; font: 15px/1.6 var(--font-sans); }
+  .mk-intro h1 { font-size: 22px; color: #fff; margin-bottom: 6px; }
+  .mk-frame { border-bottom: 10px solid #000; }
+
+  .appicon { flex: none; display: grid; place-items: center; width: 76px; height: 76px;
+    border-radius: 18px; background: var(--void); border: 1px solid var(--line-2); overflow: hidden; }
+  .appicon img { width: 100%; height: 100%; object-fit: contain; }
+  .appicon--lg { width: 120px; height: 120px; border-radius: 28px; }
+  .appicon--sm { width: 30px; height: 30px; border-radius: 8px; }
+  .bvcimg { transform: scale(1.55); }
+
+  /* project header (both options) */
+  .proj-head { position: relative; border-bottom: 1px solid var(--line); background: var(--void-2); overflow: hidden; }
+  .proj-head::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); }
+  .proj-head--glow { background-image: radial-gradient(circle at 80% 30%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%); }
+  .proj-head__inner { display: flex; gap: 32px; align-items: center; padding-block: clamp(32px, 5vw, 64px); flex-wrap: wrap; }
+  .proj-head__title { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: var(--tracking-display); }
+  .proj-kicker { color: var(--accent-readable); }
+  .proj-head .lead { margin-top: 12px; max-width: 60ch; color: var(--dim); }
+  .pstatus { display: inline-flex; align-items: center; gap: 8px; margin-left: 12px; padding: 3px 10px; border-radius: var(--r-pill);
+    border: 1px solid var(--line-2); font-size: var(--fs-micro); color: var(--warn); vertical-align: middle; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+  .pstatus::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+  .btn--accent { background: var(--accent); color: var(--void); }
+  .btn--violet { background: var(--tx); color: var(--brand); }
+
+  /* option A: audience paths */
+  .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .path { display: flex; flex-direction: column; padding: 24px; border-radius: var(--r-lg); background: var(--panel);
+    border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+  .path__who { color: var(--accent-readable); }
+  .path__title { font-size: var(--fs-h4); font-weight: 600; margin-top: 8px; }
+  .path__text { color: var(--dim); font-size: var(--fs-small); margin-top: 8px; flex: 1; }
+  .path .btn { margin-top: 18px; align-self: flex-start; }
+  .sec-title { font-size: var(--fs-h3); margin-bottom: 20px; }
+  .mods { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mod { padding: 7px 14px; border-radius: var(--r-pill); background: var(--panel); border: 1px solid var(--line-2); font-size: var(--fs-small); }
+  .linkrow { display: flex; flex-wrap: wrap; gap: 10px; }
+  .empty { padding: 28px; border: 1px dashed var(--line-2); border-radius: var(--r-lg); color: var(--faint); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+  /* option B: main + facts sidebar */
+  .hub { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
+  .facts { position: sticky; top: 70px; padding: 22px; border-radius: var(--r-lg); background: var(--panel); border: 1px solid var(--line); }
+  .facts .btn { width: 100%; justify-content: center; }
+  .facts dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin-top: 20px; font-size: var(--fs-small); }
+  .facts dt { color: var(--faint); }
+  .facts__links { display: grid; gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: var(--fs-small); font-weight: 600; }
+  .facts__links a { color: var(--accent-readable); }
+  .prose p { color: var(--dim); max-width: var(--maxw-prose); }
+  .prose p + p { margin-top: 14px; }
+  .feat { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 26px; }
+  .feat > div { padding: 18px; border-radius: var(--r-md); background: var(--void-2); border: 1px solid var(--line); }
+  .feat b { display: block; margin-bottom: 4px; }
+  .feat span { color: var(--dim); font-size: var(--fs-small); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .paths, .hub, .grid3, .feat { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="mk-intro">
+  <h1>Project page: two layouts</h1>
+  One template is used for every project. A is shown with AMML and B with Bedrock Voice Chat, so you can see real content in each. Either layout works for both projects.
+  The AMML mod names are the folders next to the loader in <code>../amml</code>. Check that the list is right.
+</div>
+
+<!-- ================= A ================= -->
+<div class="mk-label"><b>A</b>"Pick your path"<span>The header has the icon and one main button. Below it are three cards: play, build mods, follow along.</span></div>
+<div class="mk-frame" style="--accent: var(--sp-teal)">
+  <div class="proj-head proj-head--glow">
+    <nav class="nav" aria-label="Primary"><div class="wrap nav__inner">
+      <a class="nav__mark" href="#"><span class="nav__dot" aria-hidden="true"></span>Alaydriem</a>
+      <div class="nav__links"><a href="#">Playlists</a><a href="#">YouTube</a><a href="#">Twitch</a><a href="#">GitHub</a><a href="#">Projects</a></div>
+    </div></nav>
+    <div class="wrap proj-head__inner">
+      <span class="appicon appicon--lg"><img src="/files/amml.png" alt=""></span>
+      <div>
+        <p class="plist__crumb"><a href="#">Projects</a></p>
+        <p class="label proj-kicker">Mod loader · Minecraft Bedrock for Windows</p>
+        <h1 class="proj-head__title">AMML <span class="pstatus">In development</span></h1>
+        <p class="lead">Alaydriem's Modded Minecraft Loader. A launcher that installs Minecraft Bedrock with the mods you choose, and a Rust SDK to write your own.</p>
+        <div class="hero__actions"><a class="btn btn--accent" href="#">Download the launcher</a><a class="btn btn--ghost" href="#">Source on GitHub</a></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="section"><div class="wrap">
+    <div class="paths">
+      <div class="path" style="--accent: var(--aud-player)">
+        <p class="label path__who">For players</p>
+        <h3 class="path__title">Play with mods</h3>
+        <p class="path__text">Download the launcher, follow the guided setup, and pick the mods you want. It sets up a separate Minecraft install, so your normal game is not changed.</p>
+        <a class="btn btn--ghost" href="#">Get started</a>
+      </div>
+      <div class="path" style="--accent: var(--aud-operator)">
+        <p class="label path__who">For modders</p>
+        <h3 class="path__title">Build a mod</h3>
+        <p class="path__text">Write mods in Rust with the SDK, the shared UI toolkit and translation support. Start from the template mod.</p>
+        <a class="btn btn--ghost" href="#">Read the docs</a>
+      </div>
+      <div class="path" style="--accent: var(--aud-creator)">
+        <p class="label path__who">Follow along</p>
+        <h3 class="path__title">Watch it being built</h3>
+        <p class="path__text">AMML is built live on stream. Watch the dev videos, or follow the GitHub releases to hear when new versions ship.</p>
+        <a class="btn btn--ghost" href="#">Watch on YouTube</a>
+      </div>
+    </div>
+
+    <section style="margin-top: var(--gap-section)">
+      <h2 class="sec-title">Mods</h2>
+      <div class="mods">
+        <span class="mod">Minimap</span><span class="mod">Zoom</span><span class="mod">Freecam</span><span class="mod">Hotbar Manager</span>
+        <span class="mod">Dynamic Lighting</span><span class="mod">Heads</span><span class="mod">Peek</span><span class="mod">Entity Peek</span>
+        <span class="mod">Toggles</span><span class="mod">Durability Ping</span><span class="mod">Levels</span><span class="mod">Quirks</span><span class="mod">Stratum</span>
+      </div>
+    </section>
+
+    <section style="margin-top: var(--gap-section)">
+      <div class="plist__head"><h2 class="plist__title">Videos</h2></div>
+      <div class="empty"><span>No AMML videos yet. When a playlist named "AMML" exists, its videos show here.</span><a class="btn btn--ghost" href="#">Follow on YouTube</a></div>
+    </section>
+  </div></main>
+</div>
+
+<!-- ================= B ================= -->
+<div class="mk-label"><b>B</b>Overview + facts sidebar<span>The description and videos are on the left. A card on the right holds the download button, the facts and all the links.</span></div>
+<div class="mk-frame" style="--accent: var(--sp-violet)">
+  <div class="proj-head proj-head--glow">
+    <nav class="nav" aria-label="Primary"><div class="wrap nav__inner">
+      <a class="nav__mark" href="#"><span class="nav__dot" aria-hidden="true"></span>Alaydriem</a>
+      <div class="nav__links"><a href="#">Playlists</a><a href="#">YouTube</a><a href="#">Twitch</a><a href="#">GitHub</a><a href="#">Projects</a></div>
+    </div></nav>
+    <div class="wrap proj-head__inner">
+      <span class="appicon appicon--lg"><img class="bvcimg" src="/files/bvc.svg" alt=""></span>
+      <div>
+        <p class="plist__crumb"><a href="#">Projects</a></p>
+        <p class="label proj-kicker">Proximity voice chat · Minecraft Bedrock</p>
+        <h1 class="proj-head__title">Bedrock Voice Chat</h1>
+        <p class="lead">Hear the players next to you, and lose them as they walk away.</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="section"><div class="wrap hub">
+    <div>
+      <div class="prose">
+        <p>Bedrock Voice Chat adds proximity voice to Minecraft Bedrock. Voices get quieter with distance and come from where each player is standing, so a server feels like a place you share with other people.</p>
+        <p>It is free and source available, and runs on servers, Realms and single-player worlds.</p>
+      </div>
+      <div class="feat">
+        <div><b>Proximity audio</b><span>Volume and direction follow each player's position.</span></div>
+        <div><b>Works on Realms</b><span>No dedicated server needed.</span></div>
+        <div><b>Custom music discs</b><span>Play your own audio in game.</span></div>
+        <div><b>Five platforms</b><span>Windows, macOS, Linux, Android and iOS.</span></div>
+      </div>
+
+      <section style="margin-top: var(--gap-section)">
+        <div class="plist__head"><h2 class="plist__title">Videos</h2><a class="btn btn--ghost" href="#">See all 7</a></div>
+        <div class="grid3">
+          <a class="card" href="#"><span class="card__shot"><img src="https://i.ytimg.com/vi/mVxtNvXWdfY/maxresdefault.jpg" alt=""></span><span class="card__body"><span class="card__title">Bedrock Voice Chat just got a MAJOR upgrade (REALMS, SVC AND MORE!)</span><span class="card__meta">3.6K views · 2mo ago</span></span></a>
+          <a class="card" href="#"><span class="card__shot"><img src="https://i.ytimg.com/vi/GG5qEaBgEOk/maxresdefault.jpg" alt=""></span><span class="card__body"><span class="card__title">How to Install Bedrock Voice Chat (NEW! UPDATED SEPTEMBER 2026)</span><span class="card__meta">3.8K views · 2mo ago</span></span></a>
+          <a class="card" href="#"><span class="card__shot"><img src="https://i.ytimg.com/vi/j3rvDp3nwpE/maxresdefault.jpg" alt=""></span><span class="card__body"><span class="card__title">How to Play Custom Music Discs in Minecraft Bedrock!</span><span class="card__meta">3.3K views · 7mo ago</span></span></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="facts">
+      <a class="btn btn--violet" href="#">Get Bedrock Voice Chat</a>
+      <dl>
+        <dt>Price</dt><dd>Free</dd>
+        <dt>Platforms</dt><dd>Windows, macOS, Linux, Android, iOS</dd>
+        <dt>License</dt><dd>Source available</dd>
+        <dt>Latest</dt><dd>v1.x (from GitHub releases)</dd>
+      </dl>
+      <div class="facts__links">
+        <a href="#">bedrockvoicechat.com ↗</a>
+        <a href="#">Source on GitHub ↗</a>
+        <a href="#">Install guide (video) ↗</a>
+        <a href="#">Discord ↗</a>
+      </div>
+    </aside>
+  </div></main>
+</div>
+
+</body>
+</html>

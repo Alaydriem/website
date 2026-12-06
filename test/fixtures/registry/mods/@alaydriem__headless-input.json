@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "id": "@alaydriem/headless-input",
+  "namespace": "alaydriem",
+  "name": "headless-input",
+  "repo": "alaydriem/amml-headless-input",
+  "core": false,
+  "default": false,
+  "listing": {
+    "title": "Headless Input",
+    "summary": "Drives the local player with injected input, from live MCP calls or a control file.",
+    "source": "https://github.com/alaydriem/amml-headless-input",
+    "homepage": "https://github.com/alaydriem/amml-headless-input",
+    "tags": [
+      "input",
+      "automation",
+      "mcp",
+      "client"
+    ],
+    "icon": "icons/@alaydriem/headless-input.png"
+  },
+  "versions": [
+    {
+      "version": "26.63.8",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-headless-input/releases/download/26.63.8/headless-input-26.63.8-windows-x64.zip",
+      "sha256": "39b6d3a3eab4015635e6b96b5ad525c02fd7783fc9f1645a1619a8401c0735a1",
+      "size": 3586923,
+      "published": "2026-11-27T03:58:00Z"
+    },
+    {
+      "version": "26.63.6",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-headless-input/releases/download/26.63.6/headless-input-26.63.6-windows-x64.zip",
+      "sha256": "70af650ff7de0f645c9885d2ae33d4b9e77bc77c7c621a919989a6a44f7edde2",
+      "size": 3407343,
+      "published": "2026-11-16T04:06:24Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.63.4",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-headless-input/releases/download/26.63.4/headless-input-26.63.4-windows-x64.zip",
+      "sha256": "5f4995b4c5c53a7cdf08d86acac9ae023e1267e825348c4184af181b8aee2e9e",
+      "size": 3169508,
+      "published": "2026-11-11T02:47:28Z",
+      "min_amml": "26.60.6"
+    }
+  ]
+}

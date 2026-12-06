@@ -1,31 +1,64 @@
-/* The Bedrock Voice Chat band.
+/* The projects band: Bedrock Voice Chat and AMML, side by side.
  *
  * Pulled up over the hero's bottom edge so it interrupts the scroll rather than
- * waiting below it. This is one of the two actions the whole site exists to
- * drive, so it gets full width rather than a card in a grid.
+ * waiting below it. These are the things the site exists to drive, so they get
+ * full width rather than a card in a grid. Two equal halves, so neither project
+ * reads as the lesser one.
  *
- * THIS IS THE ONLY VIOLET ON THE PAGE. Violet marks the product and nothing
- * else. Text inside uses --tx directly rather than --accent-readable, because
- * it sits on the violet rather than beside it. */
+ * Violet is the Bedrock Voice Chat half's ground and nothing else here. Text on
+ * it uses --tx directly rather than --accent-readable, because it sits on the
+ * violet rather than beside it. */
 .band {
   position: relative;
   z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: -46px;
+}
+
+.band__half {
+  /* Declared again here: the :root value is fixed to the brand colour and
+     would ignore this half's --accent. */
+  --accent-readable: color-mix(in srgb, var(--accent) 46%, var(--tx));
+
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: clamp(28px, 4vw, 44px) var(--pad-page);
+}
+
+.band__half--bedrock-voice-chat {
   background: var(--sp-violet);
   border-block: 1px solid var(--brand-lift);
 }
 
-.band__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 26px;
-  padding-block: clamp(28px, 4vw, 44px);
+.band__half--amml {
+  background: var(--void-2);
+  background-image: radial-gradient(circle at 85% 50%,
+    color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%);
+  border-block: 1px solid var(--accent);
 }
 
-.band__copy {
-  max-width: 62ch;
+.band__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  background: var(--void);
+  border: 1px solid var(--line-2);
+  overflow: hidden;
+}
+
+.band__icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.band__body {
+  max-width: 46ch;
 }
 
 /* Full-strength ink, no opacity. At 0.72 this blended to #d9c3f4 on the violet
@@ -35,25 +68,69 @@
   color: var(--tx);
 }
 
+.band__half--amml .band__eyebrow {
+  color: var(--accent-readable);
+}
+
 .band__title {
-  margin-top: 10px;
+  margin-top: 6px;
   font-size: var(--fs-h3);
   color: var(--tx);
 }
 
 .band__text {
-  margin-top: 10px;
+  margin-top: 8px;
   color: var(--tx);
   opacity: 0.86;
 }
 
+.band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
 .band__cta {
-  background: var(--tx);
-  color: var(--brand);
   white-space: nowrap;
 }
 
-.band__cta:hover {
+.band__half--bedrock-voice-chat .band__cta {
+  background: var(--tx);
+  color: var(--brand);
+}
+
+.band__half--bedrock-voice-chat .band__cta:hover {
   background: var(--void);
   color: var(--tx);
+}
+
+/* Teal is too light for ink, so the label is the dark ground. */
+.band__half--amml .band__cta {
+  background: var(--accent);
+  color: var(--void);
+}
+
+.band__half--amml .band__cta:hover {
+  background: color-mix(in srgb, var(--accent) 82%, var(--tx));
+}
+
+.band__more {
+  border: 1px solid currentColor;
+  color: var(--tx);
+}
+
+.band__more:hover {
+  background: color-mix(in srgb, var(--void) 35%, transparent);
+}
+
+@media (min-width: 860px) {
+  .band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Each half's content meets in the middle of the page. */
+  .band__half--bedrock-voice-chat {
+    justify-content: flex-end;
+  }
 }

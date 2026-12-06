@@ -1,0 +1,32 @@
+---
+import VideoCard from '../VideoCard.astro';
+import site from '../../lib/site.json';
+import type { projectVideos } from '../../lib/projects.js';
+
+interface Props {
+  title: string;
+  result: ReturnType<typeof projectVideos>;
+}
+
+const { title, result } = Astro.props;
+const { playlist, videos } = result;
+---
+
+<section class="proj-section">
+  <div class="plist__head">
+    <h2 class="plist__title">Videos</h2>
+    {playlist && (
+      <a class="btn btn--ghost" href={`/playlists/${playlist.slug}/`}>{`See all ${playlist.total}`}</a>
+    )}
+  </div>
+  {playlist ? (
+    <div class="grid">
+      {videos.map((video) => <VideoCard video={video} />)}
+    </div>
+  ) : (
+    <div class="proj-empty">
+      <p>{`No ${title} videos yet.`}</p>
+      <a class="btn btn--ghost" href={site.links.youtube} rel="noopener">Follow on YouTube</a>
+    </div>
+  )}
+</section>

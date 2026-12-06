@@ -27,6 +27,18 @@ test('desktop, playlists', async ({ page }) => {
   await page.screenshot({ path: `${OUT}/desktop-playlists.png` });
 });
 
+test('desktop, bvc page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1200 });
+  await page.goto('/projects/bedrock-voice-chat/', { waitUntil: 'networkidle' });
+  await page.screenshot({ path: `${OUT}/desktop-bvc.png` });
+});
+
+test('desktop, amml page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1600 });
+  await page.goto('/projects/amml/', { waitUntil: 'networkidle' });
+  await page.screenshot({ path: `${OUT}/desktop-amml.png` });
+});
+
 test('mobile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'networkidle' });

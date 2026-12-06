@@ -104,6 +104,24 @@ test('the playlists page has no accessibility violations', async ({ page }) => {
   expect(report(violations)).toEqual([]);
 });
 
+/** A 1x1 transparent PNG, standing in for the registry's mod icons. */
+const PIXEL = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+  'base64');
+
+for (const path of ['/projects/bedrock-voice-chat/', '/projects/amml/']) {
+  test(`${path} has no accessibility violations`, async ({ page }) => {
+    // The AMML mod icons come from the registry's site; stubbed so the audit
+    // never depends on reaching it.
+    await page.route('https://alaydriem.github.io/**', (route) =>
+      route.fulfill({ status: 200, contentType: 'image/png', body: PIXEL }));
+    await page.goto(path);
+    const { violations } = await audit(page);
+
+    expect(report(violations)).toEqual([]);
+  });
+}
+
 test('the tools panel has no violations once opened', async ({ page }) => {
   await page.goto('/#tools');
   await expect(page.locator('[data-panel=tools]')).toBeVisible();

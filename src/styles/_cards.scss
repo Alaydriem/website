@@ -77,6 +77,10 @@
   letter-spacing: normal;
 }
 
+.tool__name a:hover {
+  color: var(--accent-readable);
+}
+
 .tool__links {
   display: flex;
   gap: 16px;

@@ -17,6 +17,8 @@ import { arrangePlaylists } from '../lib/playlists.js';
 const PAGES = [
   '/',
   '/playlists/',
+  '/projects/bedrock-voice-chat/',
+  '/projects/amml/',
   ...arrangePlaylists(youtube.playlists, site.playlists)
     .map((playlist) => `/playlists/${playlist.slug}/`),
 ];

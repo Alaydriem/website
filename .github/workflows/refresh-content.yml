@@ -44,6 +44,13 @@ jobs:
         continue-on-error: true
         run: npm run fetch:schedule
 
+      # Allowed to fail on its own, for the same reason as the schedule: the
+      # AMML mod list must not stop new videos shipping. A failure writes
+      # nothing, so the last good data/amml-registry.json stays.
+      - name: Fetch AMML registry
+        continue-on-error: true
+        run: npm run fetch:registry
+
       # data/youtube.json carries no fetch timestamp, and view counts are
       # stored at display precision, so a quiet channel produces a
       # byte-identical file and no commit. An active one commits and deploys,

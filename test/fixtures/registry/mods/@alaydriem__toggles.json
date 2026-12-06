@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "id": "@alaydriem/toggles",
+  "namespace": "alaydriem",
+  "name": "toggles",
+  "repo": "alaydriem/amml-toggles",
+  "core": false,
+  "default": true,
+  "listing": {
+    "title": "Toggles",
+    "summary": "Toggle sneak and auto-walk without holding a key.",
+    "source": "https://github.com/alaydriem/amml-toggles",
+    "tags": [
+      "sneak",
+      "auto-walk",
+      "movement",
+      "client",
+      "utility"
+    ]
+  },
+  "versions": [
+    {
+      "version": "26.63.8",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-toggles/releases/download/26.63.8/toggles-26.63.8-windows-x64.zip",
+      "sha256": "d421b8c357dae45fe84a26523b814200efb89ef9120b47ffbe714e7c67a4c08d",
+      "size": 734485,
+      "published": "2026-11-27T04:50:50Z"
+    },
+    {
+      "version": "26.63.4",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-toggles/releases/download/26.63.4/toggles-26.63.4-windows-x64.zip",
+      "sha256": "fe0ea906d7aec87bc5e3a509a339e3bbac92762e6672b9e4de76ef8115da1a26",
+      "size": 537366,
+      "published": "2026-11-10T20:52:49Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.62.0",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-toggles/releases/download/26.62.0/toggles-26.62.0-windows-x64.zip",
+      "sha256": "7ed1cee33e6ddca5ee84246594f5dfda4d1ff8b7e82428f706f6da6c11dfef32",
+      "size": 537062,
+      "published": "2026-11-05T23:49:01Z",
+      "min_amml": "26.60.6"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import ProjectOverview from '../../components/project/ProjectOverview.astro';
+import ProjectPaths from '../../components/project/ProjectPaths.astro';
+import site from '../../lib/site.json';
+import youtube from '../../../data/youtube.json';
+import { arrangePlaylists } from '../../lib/playlists.js';
+import { projectVideos } from '../../lib/projects.js';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+// Arranged the same way as the playlists page, so the "See all" slug agrees
+// with the page it links to. Shorts are left out, as on the homepage rows.
+const videos = projectVideos(
+  { videos: youtube.videos, playlists: arrangePlaylists(youtube.playlists, site.playlists) },
+  project.data.playlist,
+  { limit: site.home.perRow, exclude: ['Shorts'] },
+);
+
+const Layout = project.data.layout === 'paths' ? ProjectPaths : ProjectOverview;
+---
+
+<Base title={`${project.data.title} · Alaydriem`} description={project.data.summary}>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class={`proj proj--${project.id}`} style={`--accent: var(--${project.data.accent})`}>
+    <Layout project={project} videos={videos}>
+      <Content />
+    </Layout>
+  </div>
+
+  <SiteFooter />
+</Base>

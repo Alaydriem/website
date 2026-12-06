@@ -1,0 +1,49 @@
+{
+  "schema": 2,
+  "id": "@amml/modmanager",
+  "namespace": "amml",
+  "name": "modmanager",
+  "repo": "alaydriem/amml-modmanager",
+  "core": true,
+  "default": true,
+  "listing": {
+    "title": "Alaydriem's Mod Manager",
+    "summary": "One panel for every AMML mod: keybinds, settings, key clashes, and turning mods on or off.",
+    "source": "https://github.com/alaydriem/amml-modmanager",
+    "homepage": "https://github.com/alaydriem/amml-modmanager#readme",
+    "tags": [
+      "manager",
+      "keybinds",
+      "settings",
+      "overlay",
+      "tools"
+    ],
+    "icon": "icons/@amml/modmanager.png"
+  },
+  "versions": [
+    {
+      "version": "26.65.2",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.65.2/modmanager-26.65.2-windows-x64.zip",
+      "sha256": "79cfb2f17fe97d61fd726f3fe16c54aa75bdf367acc311bbda7d16520e37f121",
+      "size": 3540995,
+      "published": "2026-12-02T19:57:26Z"
+    },
+    {
+      "version": "26.65.0",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.65.0/modmanager-26.65.0-windows-x64.zip",
+      "sha256": "0068dc191476c28671bf0231a8033c8ea39921e6c78322954366ff028895b6af",
+      "size": 3539254,
+      "published": "2026-11-28T22:18:45Z"
+    },
+    {
+      "version": "26.63.8",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.63.8/modmanager-26.63.8-windows-x64.zip",
+      "sha256": "ff6e29f2c38bb1b3350c3da8acb60fc3b69f5256e8850c26e590784047ac72d2",
+      "size": 3538950,
+      "published": "2026-11-27T01:15:47Z"
+    }
+  ]
+}

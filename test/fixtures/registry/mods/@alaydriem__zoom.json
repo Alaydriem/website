@@ -1,0 +1,50 @@
+{
+  "schema": 2,
+  "id": "@alaydriem/zoom",
+  "namespace": "alaydriem",
+  "name": "zoom",
+  "repo": "alaydriem/amml-zoom",
+  "core": false,
+  "default": true,
+  "listing": {
+    "title": "Zoom",
+    "summary": "Hold a key to zoom, with smooth easing and matching mouse sensitivity.",
+    "source": "https://github.com/alaydriem/amml-zoom",
+    "homepage": "https://github.com/alaydriem/amml-zoom#readme",
+    "tags": [
+      "zoom",
+      "camera",
+      "client",
+      "utility"
+    ],
+    "icon": "icons/@alaydriem/zoom.png"
+  },
+  "versions": [
+    {
+      "version": "26.63.8",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-zoom/releases/download/26.63.8/zoom-26.63.8-windows-x64.zip",
+      "sha256": "45fd1b31b008c881ca24a9f9cd38070339035442f5403e1eb9863bcbd261c3d7",
+      "size": 743880,
+      "published": "2026-11-27T04:55:29Z"
+    },
+    {
+      "version": "26.63.4",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-zoom/releases/download/26.63.4/zoom-26.63.4-windows-x64.zip",
+      "sha256": "24b9dff5b3abd1d55722deee54e877e999cbd2fe0c9c3f817f6d20ed83a0a5cd",
+      "size": 541876,
+      "published": "2026-11-10T20:56:09Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.62.0",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-zoom/releases/download/26.62.0/zoom-26.62.0-windows-x64.zip",
+      "sha256": "f2faadb3993b90430523c437df3eef75364bcb1fec1ee9492cdda9446a6bcb91",
+      "size": 541403,
+      "published": "2026-11-05T23:52:22Z",
+      "min_amml": "26.60.6"
+    }
+  ]
+}

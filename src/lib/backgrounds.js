@@ -16,6 +16,7 @@ export const BACKGROUNDS = [
   'pines',
   'chapel',
   'canopy',
+  'autumn',
 ];
 
 /** The one that is server-rendered, preloaded, and used as the social card. */
