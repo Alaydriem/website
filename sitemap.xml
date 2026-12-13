@@ -86,11 +86,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.alaydriem.com/playlists/hytale/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
     <loc>https://www.alaydriem.com/playlists/minecraft-dungeons-dragons/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -102,11 +97,6 @@
   </url>
   <url>
     <loc>https://www.alaydriem.com/playlists/bedrock-addons/</loc>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.alaydriem.com/playlists/bedrock-legends/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -127,6 +117,11 @@
   </url>
   <url>
     <loc>https://www.alaydriem.com/playlists/decked-out-2/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.alaydriem.com/playlists/hytale/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
