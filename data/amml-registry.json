@@ -1,6 +1,6 @@
 {
   "amml": {
-    "version": "26.70.2",
+    "version": "26.70.3",
     "apiVersion": 3
   },
   "mods": [
@@ -12,7 +12,7 @@
       "href": "https://github.com/alaydriem/amml-modmanager#readme",
       "core": true,
       "default": true,
-      "version": "26.70.1"
+      "version": "26.70.3"
     },
     {
       "id": "@alaydriem/durability-ping",
@@ -137,12 +137,22 @@
     {
       "id": "@alaydriem/headless-input",
       "title": "Headless Input",
-      "summary": "Drives the local player with injected input, from live MCP calls or a control file.",
+      "summary": "Drives the local player with injected input, from live calls through the AMML hub or a control file.",
       "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/headless-input.png",
       "href": "https://github.com/alaydriem/amml-headless-input",
       "core": false,
       "default": false,
-      "version": "26.63.8"
+      "version": "26.70.0"
+    },
+    {
+      "id": "@alaydriem/servers",
+      "title": "Servers",
+      "summary": "Put your own servers on the Servers tab, with their own images, taglines and activities.",
+      "icon": "https://alaydriem.github.io/amml-registry/icons/@alaydriem/servers.png",
+      "href": "https://github.com/alaydriem/amml-servers#readme",
+      "core": false,
+      "default": false,
+      "version": "26.70.0"
     }
   ]
 }
