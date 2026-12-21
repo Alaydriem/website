@@ -3,10 +3,38 @@
     "id": "UCXgqRZv7bHsKzwYBrtA9DFA",
     "title": "Alaydriem",
     "subscriberCount": 7660,
-    "videoCount": 289,
+    "videoCount": 290,
     "viewCount": 1090000
   },
   "videos": [
+    {
+      "id": "T4SzAXAdQrY",
+      "title": "Ghast Farm Finishings | Truly Bedrock with Alaydriem",
+      "description": "Tidying up the Ghast Farm\n\nAnd make sure you join my new discord to chat about episodes and farms over at https://discord.gg/V26jZfCwu!\n\nTruly Bedrock is a private invite only let's play Bedrock edition SMP server. Check out our website and join our Discord! \nTruly Bedrock Website: https://www.trulybedrock.com/\nTruly Bedrock Discord / http://discord.gg/MAHckcEATj\n\n----\n\nInterested in Bedrock Voice Chat hosting? Use support-a-creator-code \"Alaydriem\" over at Nodecraft https://nodecraft.com/r/alaydriem to get the best available discount on Minecraft Server hosting that works with Bedrock Voice Chat!",
+      "publishedAt": "2026-12-21T20:00:01Z",
+      "duration": "PT2H24M3S",
+      "viewCount": 136,
+      "thumbnail": "https://i.ytimg.com/vi/T4SzAXAdQrY/maxresdefault.jpg",
+      "tags": [
+        "alaydriem",
+        "minecraft",
+        "minecraft bedrock",
+        "livestream",
+        "livestream replay",
+        "bedrock farms",
+        "bedrock tutorials",
+        "family friendly",
+        "relaxing stream",
+        "calm stream",
+        "bedrock voice chat",
+        "minecraft prox chat",
+        "minecraft proximity voice chat",
+        "bedrock prox chat",
+        "bedrock proximity chat",
+        "truly bedrock",
+        "truly bedrcok season 8"
+      ]
+    },
     {
       "id": "iygRRb15nHA",
       "title": "Ghast Farm; Day 3 | Truly Bedrock with Alaydriem",
@@ -964,7 +992,7 @@
       "description": "Bedrock Voice Chat just got a MAJOR update! A whole new redesign, in game audio controls, easier setup, custom jukeboxes, simple voice chat support, realms support, in-app player management, more creator controls, and more!\n\n🎯 WHAT IS BEDROCK VOICE CHAT?\nBVC brings spatial proximity voice chat to Minecraft Bedrock, similar to the popular Simple Voice Chat mod for Java Edition. Talk to nearby players naturally - voices get louder as you get closer and fade as you move apart! It's a system of three components: the Voice Chat server, the addon for your world (BDS, Realms/Eternos, Fabric or PaperMC), and the client app for desktop or mobile.\n\n⏱️ TIMESTAMPS\n0:00 The New Bedrock Voice Chat is Here!\n0:19 New UI\n0:36 In Game Audio Controls\n0:53 Custom Jukeboxes w/Redstone!\n1:24 Simple Voice Chat Support!\n1:52 Realms + Aternos Support! From your Phone!\n2:07 It works on EVERY CONSOLE\n2:26 More Desktop + Creator Controls!\n2:43 Works on Realms + Aternos!\n2:53 Bedrock is Better Together, Like and Subscribe\n📚 DOCUMENTATION & WIKI Full setup guide and troubleshooting: https://bedrockvoicechat.com/wiki Source code and latest releases: https://github.com/Alaydriem/bedrock-voice-chat\n\n📥 DOWNLOAD & LINKS Get Bedrock Voice Chat: https://www.bedrockvoicechat.com\nBVC Addon on CurseForge: https://www.curseforge.com/members/alaydriem/projects\n\niOS and Android apps are available from stores in beta\n\n💰 SUPPORT DEVELOPMENT & GET EARLY ACCESS\n💎 Patreon: https://www.patreon.com/posts/i-made-proximity-147533371\n🎥 YouTube Membership: https://www.youtube.com/channel/UCXgqRZv7bHsKzwYBrtA9DFA/join\n\n🎮 PLATFORM SUPPORT\n✅ Windows, Mac & Linux Desktop App\n✅ Android\n✅ iOS\n✅ Bedrock Dedicated Server\n✅ Bedrock Realms & Aternos\n\n✅ Fabric Java Servers for Cross Platform \n✅ PaperMC\n✅ Geyser + Floodgate\n\n✅ Anywhere you can run a Docker container\n\n⚠️ Note: Mobile clients and console players can use BVC using the companion mobile app when connected to Bedrock Dedicated Server or a Java Fabric Server\n\n📺 MORE CONTENT\nIf you enjoyed this tutorial, please consider subscribing to @Alaydriem!\n\n🔴 Join me live on Twitch every Thursday and Friday at 7 PT / 9 CT / 10 ET PM: https://www.twitch.tv/Alaydriem We explore farms, build amazing builds, and hang out in a relaxing, family-friendly chill stream!\n\n🎬 Want more content?\nCheck out my second channel: @Adreamily\n\n💬 Join the Discord community to discuss BVC, get help, and connect with other users: \nhttps://discord.gg/MAHckcEATj\n\n#MinecraftBedrock #ProximityVoiceChat #MinecraftTutorial #BedrockVoiceChat #MinecraftMods #MinecraftAddons\n\nBedrock Voice Chat (BVC) is a free proximity voice chat solution for Minecraft Bedrock Edition. No subscriptions, no paid tiers for basic features - just great proximity voice chat for your Minecraft server!",
       "publishedAt": "2026-09-17T12:30:28Z",
       "duration": "PT3M32S",
-      "viewCount": 9650,
+      "viewCount": 9670,
       "thumbnail": "https://i.ytimg.com/vi/mVxtNvXWdfY/maxresdefault.jpg",
       "tags": []
     },
@@ -974,7 +1002,7 @@
       "description": "Learn how to install and setup Bedrock Voice Chat (BVC) starting with Beta 21 - a FREE proximity voice chat solution for Minecraft Bedrock Edition! This updated tutorial covers the full server setup: the BVC server in Docker with automatic TLS, the Bedrock Dedicated Server addon, and connecting your first client.\n\n🎯 WHAT IS BEDROCK VOICE CHAT?\nBVC brings spatial proximity voice chat to Minecraft Bedrock, similar to the popular Simple Voice Chat mod for Java Edition. Talk to nearby players naturally - voices get louder as you get closer and fade as you move apart! It's a system of three components: the Voice Chat server, the addon for your world (BDS, Realms/Eternos, Fabric or PaperMC), and the client app for desktop or mobile.\n\n⏱️ TIMESTAMPS\n0:00 - What is BVC and How Does it Work?\n0:26 - The Three Components of BVC Explained\n1:31 - What You'll Need\n3:15 - Configure Bedrock Voice Chat \n4:08 - Bootstrap Your First User to Grant Yourself Access\n4:29 - Would You Want a HOSTED Version of BVC? Let me know in the comments!\n4:45 - Bedrock Dedicated Server + Addon Setup \n9:09 - BVC Client Apps - Desktop, Android & iOS\n9:57 - Adding Friends, Audio Settings & Chatting In-World\n10:33 - Feedback on the Docs Always Welcome - Bedrock is Better Together\n\n📚 DOCUMENTATION & WIKI Full setup guide and troubleshooting: https://bedrockvoicechat.com/wiki Source code and latest releases: https://github.com/Alaydriem/bedrock-voice-chat\n\n📥 DOWNLOAD & LINKS Get Bedrock Voice Chat: https://www.bedrockvoicechat.com\nBVC Addon on CurseForge: https://www.curseforge.com/members/alaydriem/projects\n\n🛠️ TOOLS & SERVICES USED IN THIS VIDEO\nCloudFlare (domain registrar + DNS, powers the free automatic TLS certs): https://www.cloudflare.com\nDigitalOcean (affiliate link - a $4 droplet runs BVC for servers or Realms under 5 players, and it helps support the channel):https://m.do.co/c/15e066af535c\nEnable Beta APIs: https://w1zardz.github.io/bedrock-nbt-editor/\n- Upload your level.dat file\n- Enable `gametest`, save, and replace on your server\n\n💰 SUPPORT DEVELOPMENT & GET EARLY ACCESS \n💎 Patreon: https://www.patreon.com/posts/i-made-proximity-147533371\n🎥 YouTube Membership: https://www.youtube.com/channel/UCXgqRZv7bHsKzwYBrtA9DFA/join\n\n🎮 PLATFORM SUPPORT\n✅ Windows, Mac & Linux Desktop App\n✅ Android\n✅ iOS\n✅ Bedrock Dedicated Server\n✅ Bedrock Realms & Aternos\n\n✅ Fabric Java Servers for Cross Platform \n✅ PaperMC\n✅ Geyser + Floodgate\n\n✅ Anywhere you can run a Docker container\n\n⚠️ Note: Mobile clients and console players can use BVC using the companion mobile app when connected to Bedrock Dedicated Server or a Java Fabric Server\n\n📺 MORE CONTENT If you enjoyed this tutorial, please consider subscribing to @Alaydriem!\n\n🔴 Join me live on Twitch every Thursday and Friday at 7 PT / 9 CT / 10 ET PM: https://www.twitch.tv/Alaydriem We explore farms, build amazing builds, and hang out in a relaxing, family-friendly chill stream!\n\n🎬 Want more content? Check out my second channel: @Adreamily\n\n💬 Join the Discord community to discuss BVC, get help, and connect with other users: \n\nhttps://discord.gg/MAHckcEATj\n\n#MinecraftBedrock #ProximityVoiceChat #MinecraftTutorial #BedrockVoiceChat #MinecraftMods #MinecraftAddons\n\nBedrock Voice Chat (BVC) is a free proximity voice chat solution for Minecraft Bedrock Edition. No subscriptions, no paid tiers for basic features - just great proximity voice chat for your Minecraft server!",
       "publishedAt": "2026-09-17T12:30:04Z",
       "duration": "PT11M56S",
-      "viewCount": 9250,
+      "viewCount": 9310,
       "thumbnail": "https://i.ytimg.com/vi/GG5qEaBgEOk/maxresdefault.jpg",
       "tags": [
         "bedrock voice chat",
@@ -999,7 +1027,7 @@
       "description": "I've spent the past year building just about everywhere on Truly Bedrock SMP -- but I never stopped to make myself a home.\n\nSo for the Season 7 finale, I built my dream cottagecore manor in Minecraft Bedrock -- a sprawling and colorful custom roofline, a fantastical tower, and, and a custom garden and landscaping to tie everything together. Here's how I tied it all together\n\n⛏️ Build details\n- Fully survival-friendly cottagecore manor\n- Custom roof shapes, timber framing, and tower\n- Block palette and shape-building tips you can steal for your own base\n\n🎥 Want to see the build process live? I stream at twitch.tv/alaydriem, Thursdays and Fridays at 10PM ET.\n\n💬 Join my Discord to talk episodes, builds, and farms: https://discord.com/invite/WJPShXnbga\n\nAbout the server\nTruly Bedrock is a private, invite-only Let's Play SMP on Minecraft Bedrock Edition.\nWebsite: https://www.trulybedrock.com/\nDiscord: http://discord.gg/Z7mAYQa\n\n#minecraft #minecraftbuilds #cottagecore #bestminecraftclips",
       "publishedAt": "2026-09-14T16:45:36Z",
       "duration": "PT14M52S",
-      "viewCount": 498,
+      "viewCount": 499,
       "thumbnail": "https://i.ytimg.com/vi/mVszsAtKkqc/maxresdefault.jpg",
       "tags": [
         "minecraft bedrock",
@@ -1058,7 +1086,7 @@
       "description": "Minecraft has almost a thousand blocks… and you get 36 slots and NINE hotbar items. 😤\n\nBedrock Hotbar Shuffle fixes that. One keybind. Your entire inventory. No menus, no swapping, no dragging items around like a lunatic.\n\nIf you build on Bedrock, this is the addon you've been quietly rage-quitting about for years.\n\n⚡ WHAT IT DOES\nBedrock Hotbar Shuffle adds a keybindable macro that shifts your active hotbar through all 3 extra rows of your inventory — instantly. Tools stay put. Food stays put. Your gradient blocks stay exactly where you sorted them. You just… shuffle to them.\n\nNo more one-at-a-time block swaps. No more moving your pickaxe out of the way to grab a slab. No more inventory that looks like a carnival after it left town. 🎪\n\n🛠️ SETUP (takes ~30 seconds)\n\nInstall the addon to your world from CurseForge\nOpen Settings → Keyboard & Mouse → scroll to Macros\nAdd /shuffle:down and /shuffle:up to any two slots\nBind them to an ALT + key combo (ALT + Q / ALT + E works great — or any key or mouse button you like)\n\nThat's it. Your whole inventory, one button away.\n\n📥 DOWNLOAD — 100% FREE\nCurseForge: https://www.curseforge.com/minecraft-bedrock/addons/hotbar-shuffle\n\n💬 TELL ME WHAT TO BUILD NEXT\nIs ALT + Q/E enough, or do you want more? A full inventory swap? Hotkeys jumping straight to a specific row? Drop it in the comments — I genuinely want to know what would make building easier for you on Bedrock.\n\n🔔 SUBSCRIBE if this solved a problem you've been dealing with forever. This is exactly the kind of tool I want to keep making.\n\nThanks for watching — see you in the next one! 🧱\n\n#Minecraft #MinecraftBedrock #MinecraftAddons #BedrockEdition #MinecraftBuilding #MCPE #MinecraftMods #BedrockAddons #MinecraftBuilds #QualityOfLife",
       "publishedAt": "2026-08-12T13:00:36Z",
       "duration": "PT2M30S",
-      "viewCount": 910,
+      "viewCount": 913,
       "thumbnail": "https://i.ytimg.com/vi/dvtRmzAUMw8/maxresdefault.jpg",
       "tags": [
         "Minecraft Bedrock",
@@ -1141,7 +1169,7 @@
       "description": "NEW UPDATE! https://youtu.be/GG5qEaBgEOk\n\nLearn how to install and setup Bedrock Voice Chat (BVC) - a FREE proximity voice chat solution for Minecraft Bedrock Edition! This complete tutorial covers everything from server installation to connecting your first client.\n\n🎯 WHAT IS BEDROCK VOICE CHAT?\nBVC brings spatial proximity voice chat to Minecraft Bedrock, similar to the popular Simple Voice Chat mod for Java Edition. Talk to nearby players naturally - voices get louder as you get closer and fade as you move apart!\n\n⏱️ TIMESTAMPS\n0:00 - What is BVC and How Does it Work?\n2:25 - Read the Wiki on Github for further guidance\n2:46 - Setting up Bedrock Voice Chat Server\n6:48 - Create the assets and certificates directories\n7:02 - Configure Bedrock Voice Chat (config.hcl)\n8:37 - Starting BVC Server\n9:18 - Bedrock Dedicated Server + Addon Setup\n11:11 - permissions.json + variables.json\n12:06 - Starting BDS with the Addon Enabled\n12:43 - world_behavior_packs.json\n13:15 - BVC Client Apps (Windows)\n14:07 - Join Youtube Memberships & Patreons to unlock the iOS App when it is ready, I need your support to make this happen and to make it free\n15:03 - Log Into Your Minecraft Server FIRST before running the client\n15:29 - Opening and Logging Into BVC\n16:52 - Mobile, Console, Realms & Solo Worlds Note\n17:34 - Thanks for your patience while I continue to improve and refine BVC Server\n\n📚 DOCUMENTATION & WIKI\nFull setup guide and troubleshooting: https://github.com/Alaydriem/bedrock-voice-chat/wiki\n\n📥 DOWNLOAD & LINKS\nGet Bedrock Voice Chat: https://www.bedrockvoicechat.com\n\niOS and Android apps are available from stores in beta\n\n\n💰 SUPPORT DEVELOPMENT & GET EARLY ACCESS\n💎 Patreon: https://www.patreon.com/posts/i-made-proximity-147533371\n🎥 YouTube Membership: https://www.youtube.com/channel/UCXgqRZv7bHsKzwYBrtA9DFA/join\n\n🎮 PLATFORM SUPPORT\n✅ Windows (Available Now)\n✅ Android\n✅ iOS\n✅ Bedrock Dedicated Server\n✅ Fabric Java Servers for Cross Platform\n✅ PaperMC\n✅ Geyser + Floodgate\n⚠️ Note: Mobile clients and console plays can use BVC using the companion mobile app when connected to Bedrock Dedicated Server or a Java Fabric Server\n\n📺 MORE CONTENT\nIf you enjoyed this tutorial, please consider subscribing to @Alaydriem!\n\n🔴 Join me live on Twitch every Thursday and Friday at 7 PT / 9 CT / 10 ET PM:\nhttps://www.twitch.tv/Alaydriem\nWe explore farms, build amazing builds, and hang out in a relaxing, family-friendly chill stream!\n\n🎬 Want more content ? Check out my second channel: @Adreamily\n\n💬 Join the Discord community to discuss BVC, get help, and connect with other users:\nhttps://discord.com/invite/WJPShXnbga\n\n#MinecraftBedrock #ProximityVoiceChat #MinecraftTutorial #BedrockVoiceChat #MinecraftMods #MinecraftAddons\n\n---\n\nBedrock Voice Chat (BVC) is an free proximity voice chat solution for Minecraft Bedrock Edition. No subscriptions, no paid tiers for basic features - just great proximity voice chat for your Minecraft server!",
       "publishedAt": "2026-01-20T15:00:02Z",
       "duration": "PT18M44S",
-      "viewCount": 79200,
+      "viewCount": 79300,
       "thumbnail": "https://i.ytimg.com/vi/0ciAc_d81a0/maxresdefault.jpg",
       "tags": [
         "bedrock voice chat",
@@ -1228,7 +1256,7 @@
       "description": "Tired of staring at the same 3 Minecraft trees everywhere you go? Do you wish that your world could look \"better\" without a ton of effort?\n\nIn this video I'll show you 5 building techniques I use in Minecraft to help make my worlds feel more alive and lived in -- filled with lore and history WITHOUT a bunch of work.\n\nFrom ruined structures to custom trees, by adding in these 5 things, you'll make your world feel richer, more welcoming, and more interesting! \n\nThis works for both Minecraft Bedrock Edition and Java Edition, so no matter what platform you play on, you can start building bigger today.\n\n#MinecraftTutorial #MinecraftBuilding #HowToBuild #MinecraftGuide  #BuildingTips\n\n----\n\n00:37 Ruined Structures that Tell Stories\n03:39 Rich Landscaping\n04:21 Better Custom Trees\n08:45 Misc Structures (Walls and Ruins)\n14:41 Custom Paths\n\nDrop a comment with what how to build guide you'd like to see tackled next!! And if this helped you, smash that like button so more Minecrafters can level up their building game.\n\nSubscribe for more Minecraft tutorials, building guides, and lets plays every week.Your favorite cardigan-wearing Minecrafter has tons more tips coming your way. 🧶\n\nWant to see more content? Twitch Replays? Checkout my second channel at @Alaevren !\n\nAnd make sure you join my new discord to chat about episodes and farms over at https://discord.com/invite/WJPShXnbga!\n\nTruly Bedrock is a private invite only let's play Bedrock edition SMP server. Check out our website and join our Discord! \nTruly Bedrock Website: https://www.trulybedrock.com/\nTruly Bedrock Discord / http://discord.gg/Z7mAYQa",
       "publishedAt": "2025-12-15T21:00:22Z",
       "duration": "PT17M11S",
-      "viewCount": 916,
+      "viewCount": 919,
       "thumbnail": "https://i.ytimg.com/vi/JyixVFEe8Ok/maxresdefault.jpg",
       "tags": [
         "how to build in minecraft",
@@ -1259,7 +1287,7 @@
       "description": "Hello there beautiful pixels, and welcome back to another Minecraft Bedrock Farm Tutorial with your favorite cardigan wearing minecraft character, @Alaydriem!\n\nIn this Minecraft Bedrock tutorial, I show you how to build a an amazing froglight farm for Minecraft Bedrock 1.21+ that doesn't require a magma cube spawner! This farm is super effective if you need a LOT of froglights for your survival worlds!\n\n------\n\nMaterials List: 20w x 20d x 9h\n------------------------\n\n    Oak Fence: 48\n    Redstone Block: 34\n    Powered Rail: 34\n    Smooth Stone: 352\n    Smooth Stone Slab: 9\n    Powder Snow: 90\n    Rail: 313\n    Hopper: 5\n    Hopper Minecraft: 1\n    Sand: several shulkers, for the roof smelt the sand into glass. The amount of sand you need varys based upon the lava depth and the amount of area you're going to clear out.\n\nIf you need a simple item sorter, check out: https://www.youtube.com/watch?v=A6HfQDHDq5Y, or use your favorite.\n\nIf you like this content, please consider subscribing to @Alaydriem  .\nJoin me live on Twitch every Thursday and Friday at  6:30 PT / 8:30 CT / 9:30 ET PM at https://www.twitch.tv/Alaydriem where we explore farms, build amazing builds, and hang out together in a relaxing and family friendly chill stream\n\nWant to see more content? Twitch Replays? Checkout my second channel at @Adreamily  !\n\nAnd make sure you join my new discord to chat about episodes and farms over at https://discord.com/invite/WJPShXnbga!\n\n#Minecraft #WitchFarm, #CopperGolem #javatutorial #bedrocktutorial",
       "publishedAt": "2025-11-24T21:30:05Z",
       "duration": "PT17M30S",
-      "viewCount": 74900,
+      "viewCount": 75000,
       "thumbnail": "https://i.ytimg.com/vi/MuB5GzHjcvQ/maxresdefault.jpg",
       "tags": [
         "minecraft",
@@ -1368,7 +1396,7 @@
       "description": "Want to build MASSIVE BEAUTIFUL structures in Minecraft that make everyone stop and stare? This complete guide reveals the exact techniques I use to create epic natural builds that look impossible - even for beginners!\n\nIn this tutorial, you'll learn my proven system for building BIG in Minecraft without getting overwhelmed. Whether you're working in Survival or Creative mode, these strategies will transform how you approach large-scale projects.\n\nYOU'LL LEARN TO:\n- Planning massive builds without losing motivation halfway through\n- Scaling techniques that make structures look naturally huge\n- Material gathering strategies for big projects in Survival\n- Detailing tricks that make large builds feel alive and impressive\n- Common mistakes that make big builds look empty or boring\n- A bunch of tools to help you along the way\n\nThis works for both Minecraft Bedrock Edition and Java Edition, so no matter what platform you play on, you can start building bigger today.\n\n#MinecraftTutorial #MinecraftBuilding #HowToBuild #MinecraftGuide  #BuildingTips #MinecraftBedrock\n\nTIMESTAMPS:\n00:00 - How to Build Big\n02:16 - Finding the Right 3D Model\n02:58 - MeshMixer\n04:30 - Transforming Your 3D Model into Blocks05:13 - Visualizing with Amulet\n06:39 - Dry Fit and World Testing\n08:00 - Basic Texturing and Prettifying\n10:37 - Notes on More Detailed Texturing\n11:57 - Structura & Holoprint\n12:44 - Material Gathering\n14:28 - Building It in Survival\n17:21 - Second Pass Texturing & Landscaping\n\nTOOLS:\n- Meshmixer: https://apps.autodesk.com/FUSION/en/Detail/Index?id=4108920185261935100&appLang=en&os=Win64\n- Amulet Editor: https://www.amuletmc.com/\n- Online Voxelizer: https://drububu.com/miscellaneous/voxelizer/?out=obj\n- Thingiverse: https://www.thingiverse.com/\n- CGTrader: https://www.cgtrader.com/\n\nDrop a comment with what how to build guide you'd like to see tackled next!! And if this helped you, smash that like button so more Minecrafters can level up their building game.\n\nSubscribe for more Minecraft tutorials, building guides, and lets plays every week.Your favorite cardigan-wearing Minecrafter has tons more tips coming your way. 🧶\n\nWant to see more content? Twitch Replays? Checkout my second channel at @Alaevren !\n\nAnd make sure you join my new discord to chat about episodes and farms over at https://discord.com/invite/WJPShXnbga!\n\nTruly Bedrock is a private invite only let's play Bedrock edition SMP server. Check out our website and join our Discord! \nTruly Bedrock Website: https://www.trulybedrock.com/\nTruly Bedrock Discord / http://discord.gg/Z7mAYQa",
       "publishedAt": "2025-11-03T17:01:35Z",
       "duration": "PT21M12S",
-      "viewCount": 3210,
+      "viewCount": 3220,
       "thumbnail": "https://i.ytimg.com/vi/r6TGoXeafmQ/maxresdefault.jpg",
       "tags": [
         "how to build in minecraft",
@@ -3374,7 +3402,7 @@
       "description": "In this Minecraft Bedrock 1.20+ tutorial, Alaydriem shows how to build an incredibly SIMPLE and EASY to build MOSS FARM that produces over 550+ pieces of bonemeal in profit every single hour.\n\nThis is a great early game starter farm to generate to help you kickstart other farms such as your tree farms! \n\nThis Minecraft Bedrock Tutorial works on MCPE / Xbox / Switch /  PC / PS, etc...\n\nBe sure to subscribe for more tutorials!\n\nAlso checkout my MEGA MOSS FARM: https://www.youtube.com/watch?v=7yeqDcfxQOs that produces nearly 11,000 pieces of bonemeal in profit every single hour!\n\nMaterials List: 16w x 14d x 8h\n------------------------\n\n    Lava Bucket: 2\n    Sticky Piston: 1\n    Repeater: 4\n    Hopper: 27\n    Redstone Wire: 77\n    Water: 3 Buckets\n    Redstone Torch: 3\n    Block (any): 226\n    Obsidian: 12\n    Comparator: 3\n    Composter: 1\n    Dispenser: 3\n    Lever: 1\n    Barrel: 1\n    Observer: 3\n    Moss Block: 1\n    Slab (any): 63\n    Piston: 15\n    Redstone Block: 1\n\n-----------\n\n00:00 Introduction\n01:26 The Mega Moss Farm for Late Game\n02:41 Farm Size\n03:01 Main Clock\n05:18 Platforms\n06:11 Collection System\n07:27 Stone Generator\n12:44 Bootstrapping\n13:15 Running the Farm & Last Notes\n14:25 Outro\n\n------------\n\nSummon a Jelly cat in your world and share below",
       "publishedAt": "2024-01-09T21:00:24Z",
       "duration": "PT14M48S",
-      "viewCount": 5690,
+      "viewCount": 5700,
       "thumbnail": "https://i.ytimg.com/vi/QbSoXjBRcGs/maxresdefault.jpg",
       "tags": [
         "Alaydriem",
@@ -3696,7 +3724,7 @@
       "description": "",
       "publishedAt": "2023-12-04T17:00:33Z",
       "duration": "PT33S",
-      "viewCount": 461,
+      "viewCount": 462,
       "thumbnail": "https://i.ytimg.com/vi/dQdD2TpOh4E/maxresdefault.jpg",
       "tags": []
     },
@@ -4260,7 +4288,7 @@
       "description": "Cottagecore ❤️❤️❤️\n\nWanna see the episode I made this in? Checkout 👉 https://youtu.be/9KLSM9fdLrg",
       "publishedAt": "2023-10-04T16:00:17Z",
       "duration": "PT11S",
-      "viewCount": 248,
+      "viewCount": 249,
       "thumbnail": "https://i.ytimg.com/vi/Qc0l8dz46KA/maxresdefault.jpg",
       "tags": [
         "Minecraft",
@@ -4671,7 +4699,7 @@
       "description": "In this Minecraft Bedrock 1.20+ tutorial, Alaydriem shows how to build an incredibly simple and safe, fully AFK-able Raid Farm! This Raid Farm is incredibly easy to build, reliable, and safe from ravagers, vex, evoker claws; and will generate an infinite supply of totems, enchanted books, emeralds, and other useful gear, weapons, and supplies!\n\nMake sure you like and subscribe to be notified when I release a new farm and redstone tutorial!\n\nBe sure to check out my Bedrock Let's Play Series \"Welcome to Bedrock!\" as well https://www.youtube.com/playlist?list=PL_3ZZiHxRObQIL-25FDr6NvCkeWMi1xJT !, and my new Lore & Legend Series: https://www.youtube.com/playlist?list=PL_3ZZiHxRObTact7KY5H9qoB3erU-SznB\n\nIMPORTANT NOTES:\n1. This farm is designed for a ticking radius of 4 (the normal for Bedrock), a larger ticking radius might prevent the pillagers from spawning in the lower raid cell.\n2. Your AFK spot needs to be directly above the spawn spot on the lower cell. Additionally, I recommend having an auto-hotkey, or a rubber band around your controller to move you back and around a bit, as the movement will help with ensuring pillagers in the lower cell spawn. This isn't strictly necessary, but it helps with the lower spawn cells.\n3. If the tridents get bumped, rethrow them. This only happens if you have high latency to your instance or are in a laggy world/area.\n4. Before leaving the farm, make sure you clear any stacked bad omen on you. Use the XP you gathered to repair any tools/armor/make enchantments, and the best way to ensure you have the bad omen cleared is to jump off the top and respawn at a nearby bed. Bad omen stacks but you can't see and always clear the stacks, so forcing a respawn is the best way to ensure you don't trigger a raid at another villager.\n\n-----\n\n00:00 Introduction\n01:28 Finding the Spawn Spot\n04:49 Lower Trident Farm For Bad Omen Effect\n07:52 Villager & AFK Platform\n09:17 Upper Trident Farm\n12:02 Raid Spawn Platform\n15:46 Item Collection\n18:11 Adding in the Villager\n21:22 Farm Check + Running!\n23:44 Farm Notes!\n25:05 Outro\n\n-----\n\nWorld Download: https://www.alaydriem.com/world-downloads/Raid-Farm.mcworld\n\n=======\n\nMaterial List\n\nTorch: 1 \nWater: Infinite Source\nLever: 2\nBlock (any): 279 \nStairs (any): 2 \nLava Bucket: 10\nGlass: 129 \nSticky Piston: 2 \nLeaves: 212 \nStone Button: 24 \nObserver: 4 \nBell: 1 \nPiston: 2 \nBed: 1\n\nFor Villager Transport:\n\nVillager: 1\nBoat: 1\nLead: 1\nScaffolding: 50",
       "publishedAt": "2023-08-08T19:30:01Z",
       "duration": "PT26M7S",
-      "viewCount": 8230,
+      "viewCount": 8240,
       "thumbnail": "https://i.ytimg.com/vi/Eef2VH6HL_w/maxresdefault.jpg",
       "tags": [
         "Alaydriem",
@@ -4963,7 +4991,7 @@
       "description": "In this Minecraft Bedrock 1.20 tutorial, Alaydriem shows how to create a near universal (6 type), multi tree farm that can harvest not only the new 1.20 cherry wood tree, but also spruce, birch, azaela (flowering and non-flowering), jungle, and acaia. This is a universal tree farm!\n\nThis farm is fully AFK-able with an auto-clicker\nNeed a specialty wood? Checkout my other tree farms!\n\nNether Wood Farm: https://youtu.be/5e61n7PAcNk\n\nMangrove Tree Farm: https://youtu.be/tAPQ9T67FS8\n\nNeed more bonemeal? Checkout my 11K+ bonemeal farm! It's one of the fastest and most efficient bonemeal farms for Minecraft Bedrock!\nBonemeal Farm: https://youtu.be/7yeqDcfxQOs\n\n---\n\n0:00 Introduction\n2:43 Mechanics\n7:18 Tree Growth Detection Circuit\n16:51 Tree Type Selection Circuit\n21:53 Vertical Flying Machines\n25:27 Horizontal Flying Machines\n32:53 Rear Cubemaker\n39:40 Upper Cube Maker\n50:42 Outro\n\n----\n\nMake sure you give Old Rusty some love, his original design for mangrove trees is the gift that keeps giving! https://www.youtube.com/watch?v=a6ae5ZLIE94\n\n\n----\nRight Click Save Link As!\n\nWorld Download:\n90519b3876209bd51fcb1f2c01b62f86f6f6d3675ddb8ace3b06b7bb402e2755   https://www.alaydriem.com/world-downloads/Multi-Tree-Farm.mcworld\n\n----\n\nMake sure you like and subscribe to be notified when I release a new farm and redstone tutorial!\n\nBe sure to check out my Bedrock Let's Play Series \"Welcome to Bedrock!\" as well https://www.youtube.com/playlist?list=PL_3ZZiHxRObQIL-25FDr6NvCkeWMi1xJT!\n\nAlso checkout Lore and Legend Campaign #1! Our DnD in Minecraft Adventure Series! https://www.youtube.com/playlist?list=PL_3ZZiHxRObTact7KY5H9qoB3erU-SznB\n\nFor more news and info, follow me on Twitter https://www.twitter.com/alaydriem!\n\n----\n\nMaterials List!\n\nSandstone Slab: 34\nRedstone Lamp: 1\nObsidian: 51\nLever: 1\nObserver: 142\nRedstone Torch: 5\nSandstone/Any Stone: 248\nSticky Piston: 23\nButton (any): 12\nTrapdoor (any): 2\nPiston: 372\nGlazed Terracotta: 16\nRepeater: 55\nHoney Block: 36\nDispenser: 1\nComparatpr: 16\nRedstone Block: 2\nTarget Block: 2\nGlass: 127\nHopper: 6\nSlime: 36",
       "publishedAt": "2023-05-30T19:30:03Z",
       "duration": "PT51M22S",
-      "viewCount": 7010,
+      "viewCount": 7020,
       "thumbnail": "https://i.ytimg.com/vi/cwoyf-T_ktQ/maxresdefault.jpg",
       "tags": [
         "6 type tree farm",
@@ -5244,7 +5272,7 @@
       "description": "In this Minecraft Bedrock Farm Tutorial, Alaydriem shows how to build a AFK-able Mangrovee Tree farm! This tree farm can provide you with mangrove logs, mangrove leaves, mangrove propagules, vines, and even moss carpets!\n\nMake sure you like and subscribe to be notified when I release a new farm and redstone tutorial!\n\nBe sure to check out my Bedrock Let's Play Series \"Welcome to Bedrock!\" as well https://www.youtube.com/playlist?list=PL_3ZZiHxRObQIL-25FDr6NvCkeWMi1xJT!\n\nFor more news and info, follow me on Twitter https://www.twitter.com/alaydriem!\n\n00:00 Introduction\n01:12 Moving Parts Warning\n02:27 Credits\n02:56 Mangrove Tree Mechanics\n06:33 Propagule Tutorial\n10:01 Mangrove Tree Tutorial: Frame\n20:14 Rear Flying Machines\n30:27 Vertical Flying Machines\n36:25 First Test!\n38:37 Rear Cube Maker\n44:39 Top Cube Maker\n51:47 Debugging\n55:55 Outro\n\n----\nFarm Specific Notes!\n- This farm utilizes flying machines, which on Bedrock can be unreliable, and break for no reason. Expect that over time you'll need to fix something with the flying machines. If you know of a way to \"fix\" Bedrock being buggy let me know!\n-  Redstone lines to the sticky pistons may be cut in the world download. On the left most farm -  Double check and replace the lines before running it!\n- t flip flops maybe use droppers if I said it wrong. \n\n----\nOld Rusty's Farm: https://www.youtube.com/watch?v=a6ae5ZLIE94\n\n----\nRight Click Save Link As!\n\nWorld Download:\n365f61da8902aea7081cdeaf747128032b79862617204d46570639735adc164d   https://www.alaydriem.com/world-downloads/Mangrove_Tree_Farm.mcworld\n\n----\nMaterials List: 34w x 56d x 58h\n------------------------\n\nMaterials List: (Includes propagule farm!)\n\nSandstone: 366\nRedstone: Block: 2\nRedstone: Torch: 12\nChest: 2\nGlazed: Terracotta: 26\nGlass: 170\nHopper: 13\nComparator: 11\nLadder: 7\nButton: 18\nRedstone: Dust: 558\nDispenser: 3\nLever: 1\nObserver: 221\nDirt: 21\nObsidian: 68\nSticky: Piston: 32\nDropper: 6\nMangrove: Trapdoor: 6\nPiston: 563\nSlab: 48\nHoney: Block: 54\nSlime: Block: 63\nRepeater: 69\n\nPropagule Farm Only:\n\nRedstone Dust: 8,\nLever: 1,\nDispenser: 2,\nChest: 2,\nComparator: 4,\nRedstone Torch: 7,\nRedstone Repeater: 3,\nBlock (any): 17,\nPiston: 1,\nHopper: 8,\nMangrove Leaves: 1",
       "publishedAt": "2023-03-21T19:30:04Z",
       "duration": "PT56M15S",
-      "viewCount": 5530,
+      "viewCount": 5540,
       "thumbnail": "https://i.ytimg.com/vi/tAPQ9T67FS8/maxresdefault.jpg",
       "tags": [
         "AFK mangrove farm",
@@ -5652,7 +5680,7 @@
       "description": "In this episode, Alaydriem showcases how to build a fruit, flower, and vine farm for your Minecraft Bedrock 1.19 world that can quickly be adapated to produce glow lichen, glow berries, weeping vines and hanging vines, and flowers of all kind that you can use to convert into dyes.\n\nBe sure to checkout my Moss Farm tutorial: https://youtu.be/7yeqDcfxQOs! It's the best way in Minecraft Bedrock to grow all the bonemeal you need to power this farm!\n\n00:00 Introduction\n00:23 Glow Lichen Farm\n01:48 Glow Berry Farm\n02:14 Hanging Root Farm\n02:48 Weeping Vine Farm\n03:22 Twisting Vine Farm\n03:42 2 High Flower Farm\n04:07 Flower Farm\n07:08 Outro\n\nBe sure to follow me on Twitter to get updates when I post a new video! https://www.twitter.com/alaydriem",
       "publishedAt": "2022-10-04T19:30:02Z",
       "duration": "PT7M46S",
-      "viewCount": 204,
+      "viewCount": 205,
       "thumbnail": "https://i.ytimg.com/vi/XrJ8RVb4RCA/maxresdefault.jpg",
       "tags": [
         "Minecraft",
@@ -5750,7 +5778,7 @@
       "description": "Boolean Logic Circuits! In this Minecraft Bedrock Redstone tutorial, Alaydrim discusses and showcases boolean logic circuits and their implementation in Minecraft!\n\n00:00 Introduction\n01:40 AND Logic Gate\n02:48 NOT Logic Gate\n03:23 NAND (NOT AND) Logic Gate\n05:14 OR Logic Gate\n07:27 NOR (NOT OR) Logic Gate\n08:34 XOR Logic Gate\n11:26 XNOR Logic Gate\n12:15 Outro\n\nBe sure to follow me on Twitter to get updates when I post a new video! https://www.twitter.com/alaydriem",
       "publishedAt": "2022-08-09T19:30:02Z",
       "duration": "PT13M5S",
-      "viewCount": 843,
+      "viewCount": 844,
       "thumbnail": "https://i.ytimg.com/vi/EL0E_s9kLDk/maxresdefault.jpg",
       "tags": [
         "Minecraft",
@@ -6277,6 +6305,7 @@
       "itemCount": 261,
       "thumbnail": "https://i.ytimg.com/vi/_QwDJ4QtxAE/maxresdefault.jpg?v=6b288e3d",
       "videoIds": [
+        "T4SzAXAdQrY",
         "iygRRb15nHA",
         "tDIlVNck_CY",
         "nEKe24S2rXo",
