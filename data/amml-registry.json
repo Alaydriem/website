@@ -12,7 +12,7 @@
       "href": "https://github.com/alaydriem/amml-modmanager#readme",
       "core": true,
       "default": true,
-      "version": "26.70.3"
+      "version": "26.71.1"
     },
     {
       "id": "@alaydriem/durability-ping",
@@ -42,7 +42,7 @@
       "href": "https://github.com/alaydriem/amml-freecam#readme",
       "core": false,
       "default": true,
-      "version": "26.63.8"
+      "version": "26.71.1"
     },
     {
       "id": "@alaydriem/heads",
@@ -112,7 +112,7 @@
       "href": "https://github.com/alaydriem/amml-stratum#readme",
       "core": false,
       "default": true,
-      "version": "26.65.3"
+      "version": "26.71.1"
     },
     {
       "id": "@alaydriem/toggles",
@@ -132,7 +132,7 @@
       "href": "https://github.com/alaydriem/amml-zoom#readme",
       "core": false,
       "default": true,
-      "version": "26.63.8"
+      "version": "26.71.1"
     },
     {
       "id": "@alaydriem/headless-input",
