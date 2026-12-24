@@ -1,6 +1,6 @@
 {
   "amml": {
-    "version": "26.71.1",
+    "version": "26.71.2",
     "apiVersion": 3
   },
   "mods": [
@@ -12,7 +12,7 @@
       "href": "https://github.com/alaydriem/amml-modmanager#readme",
       "core": true,
       "default": true,
-      "version": "26.71.2"
+      "version": "26.71.3"
     },
     {
       "id": "@alaydriem/durability-ping",
@@ -72,7 +72,7 @@
       "href": "https://github.com/alaydriem/amml-levels#readme",
       "core": false,
       "default": true,
-      "version": "26.65.0"
+      "version": "26.71.1"
     },
     {
       "id": "@alaydriem/minimap",
@@ -82,7 +82,7 @@
       "href": "https://github.com/alaydriem/amml-minimap#readme",
       "core": false,
       "default": true,
-      "version": "26.63.8"
+      "version": "26.71.1"
     },
     {
       "id": "@alaydriem/peek",
@@ -112,7 +112,7 @@
       "href": "https://github.com/alaydriem/amml-stratum#readme",
       "core": false,
       "default": true,
-      "version": "26.71.1"
+      "version": "26.71.2"
     },
     {
       "id": "@alaydriem/toggles",
