@@ -112,7 +112,7 @@
       "href": "https://github.com/alaydriem/amml-stratum#readme",
       "core": false,
       "default": true,
-      "version": "26.71.2"
+      "version": "26.71.3"
     },
     {
       "id": "@alaydriem/toggles",
