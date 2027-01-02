@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alaydriem-structure-viewer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+
+  // Ahead of GitHub Pages on the site's own domain, like worker-downloads.
+  // Two routes, so that no other path that starts with the same text matches.
+  "routes": [
+    { "pattern": "www.alaydriem.com/minecraft/structure-viewer", "zone_name": "alaydriem.com" },
+    { "pattern": "www.alaydriem.com/minecraft/structure-viewer/*", "zone_name": "alaydriem.com" }
+  ],
+
+  // No second public address at workers.dev.
+  "workers_dev": false,
+
+  "observability": { "enabled": true }
+}

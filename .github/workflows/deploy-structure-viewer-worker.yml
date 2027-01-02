@@ -1,0 +1,80 @@
+name: Deploy structure viewer worker
+
+# Needed only when the Worker itself changes. The viewer publishes itself from
+# its own repository, and the Worker shows what is there.
+#
+# No pull_request trigger. Fork pull requests cannot read secrets, and a fork
+# must never be able to deploy to the account.
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'worker-structure-viewer/**'
+      - '.github/workflows/deploy-structure-viewer-worker.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: structure-viewer-worker-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: worker-structure-viewer/package-lock.json
+
+      - name: Install
+        working-directory: worker-structure-viewer
+        run: npm ci
+
+      - name: Unit tests
+        run: |
+          npm ci
+          npm run test
+
+      - name: Deploy
+        working-directory: worker-structure-viewer
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+
+      # A route that does not match fails silently: the request falls through
+      # to GitHub Pages and 404s. So check the real domain.
+      - name: Verify the viewer is served
+        env:
+          PAGE: https://www.alaydriem.com/minecraft/structure-viewer
+        run: |
+          set -euo pipefail
+
+          for attempt in 1 2 3 4 5; do
+            code=$(curl -s -o /tmp/page.html -w '%{http_code}' "${PAGE}/" || true)
+            if [ "$code" = "200" ]; then break; fi
+            echo "attempt ${attempt}: got ${code}, retrying"
+            sleep 6
+          done
+          [ "$code" = "200" ] || { echo "the page is ${code}"; exit 1; }
+          grep -q '<title>Structure Viewer' /tmp/page.html || { echo 'this is not the viewer'; exit 1; }
+
+          for file in site.js worker.js assets.json atlas.bin viewer/page.html; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "${PAGE}/${file}" || true)
+            echo "${file} -> ${code}"
+            [ "$code" = "200" ] || exit 1
+          done
+
+          # The address without the slash must lead to the page.
+          target=$(curl -s -o /dev/null -w '%{redirect_url}' "${PAGE}" || true)
+          [ "$target" = "${PAGE}/" ] || { echo "no slash leads to '${target}'"; exit 1; }
+
+          # And the routes must not have swallowed the rest of the site.
+          home=$(curl -s -o /dev/null -w '%{http_code}' https://www.alaydriem.com/ || true)
+          [ "$home" = "200" ] || { echo 'the site home page is not 200'; exit 1; }

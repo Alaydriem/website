@@ -71,3 +71,9 @@ jobs:
           # Its path and header rules are covered by the root unit tests above.
           # This only proves the script compiles and the route parses.
           npx wrangler deploy --dry-run --outdir=.dryrun
+
+      - name: Structure viewer worker config
+        working-directory: worker-structure-viewer
+        run: |
+          npm ci
+          npx wrangler deploy --dry-run --outdir=.dryrun
